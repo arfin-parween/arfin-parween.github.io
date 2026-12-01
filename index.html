@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Arfin Parween Nezami</title>
+<meta name="description" content="Software and data engineer in Bengaluru, and the teacher behind Start Practicing, a free YouTube channel with 287K subscribers.">
+<link rel="canonical" href="https://arfin-parween.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arfin Parween Nezami">
+<meta property="og:description" content="Engineer by day. Teacher to 287K learners on Start Practicing.">
+<meta property="og:url" content="https://arfin-parween.github.io/">
+<meta property="og:image" content="https://arfin-parween.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fff37a">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: yellow opener with portrait, a plum working lesson, then plain white reading sections. One committed light look. */
+:root {
+  --lemon: #fff37a; --plum: #2b1633; --plum-soft: #675370; --paper: #fffefa;
+  --line: #e3dce6; --rose: #c2183c; --lilac: #cfbfd6;
+  --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --body: "Instrument Sans", "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--paper); color: var(--plum); font: 1.0625rem/1.6 var(--body); }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.05; letter-spacing: -.025em; }
+h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 650; letter-spacing: -.01em; line-height: 1.25; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.wrap { max-width: 72rem; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: clamp(4rem, 9vw, 7rem); }
+.soft { color: var(--plum-soft); }
+.head { display: grid; gap: 1rem; max-width: 42rem; margin-bottom: 3rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 20px; top: 8px; z-index: 30; background: var(--paper); padding: .5rem 1rem; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--lemon); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--lemon); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.name { font: 700 1.15rem var(--display); text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 1.6rem; font-weight: 500; font-size: .98rem; }
+.links a { text-decoration: none; padding-block: .6rem; }
+.links a:hover { text-decoration: underline; }
+
+.hero { background: var(--lemon); }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: end; }
+.hero-text { display: grid; gap: 1.6rem; padding-block: clamp(2rem, 5vw, 4.5rem); min-width: 0; }
+h1 { font-size: clamp(2.9rem, 7vw, 5.7rem); font-weight: 800; line-height: .94; letter-spacing: -.045em; }
+.lead { font-size: 1.2rem; line-height: 1.5; max-width: 33rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn { display: inline-block; border: 2px solid var(--plum); border-radius: 3rem; padding: .75rem 1.4rem; font: 600 1rem var(--body); text-decoration: none; cursor: pointer; background: transparent; color: inherit; }
+.btn.fill { background: var(--plum); color: var(--lemon); }
+.btn:hover { background: var(--plum); color: var(--paper); }
+.portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 46% 46% 0 0 / 40% 40% 0 0; }
+.facts { border-bottom: 1px solid var(--line); }
+.facts dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding-block: 2rem; }
+.facts dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.facts dd { font: 700 2rem/1.1 var(--display); }
+.facts dt { color: var(--plum-soft); font-size: .95rem; }
+
+.lesson { background: var(--plum); color: var(--paper); }
+.lesson .head p, .lesson .hint { color: var(--lilac); }
+.board { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.board > * { min-width: 0; }
+canvas { display: block; width: 100%; height: 400px; }
+.panel { display: grid; gap: 1.3rem; }
+.panel label { display: grid; gap: .5rem; font-weight: 500; }
+input[type=range] { width: 100%; accent-color: var(--lemon); min-height: 1.75rem; }
+.lesson .btn { border-color: var(--lemon); color: var(--lemon); }
+.lesson .btn.fill { background: var(--lemon); color: var(--plum); }
+.lesson .btn:disabled { opacity: .5; cursor: default; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .35rem 0; border-bottom: 1px solid #58405f; font-weight: 400; }
+th { color: var(--lilac); }
+.lesson a { color: var(--lemon); }
+.lesson :focus-visible { outline-color: var(--paper); }
+
+.course { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 6.5rem; gap: 1.5rem; align-items: center; padding-block: 1rem; border-top: 1px solid var(--line); text-decoration: none; }
+.course h3 { font-size: 1.15rem; }
+.course:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+.ticks { --s: 6px; height: 22px; width: calc(var(--n) * var(--s)); max-width: 100%; background: repeating-linear-gradient(90deg, var(--plum) 0 calc(var(--s) / 2), transparent calc(var(--s) / 2) var(--s)); }
+.course:hover .ticks { background: repeating-linear-gradient(90deg, var(--rose) 0 calc(var(--s) / 2), transparent calc(var(--s) / 2) var(--s)); }
+.count { text-align: right; color: var(--plum-soft); font-variant-numeric: tabular-nums; }
+
+.two { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 6vw, 5rem); }
+.two > * { min-width: 0; }
+.tint { background: #f6f1f7; }
+.jobs { display: grid; gap: 2.4rem; }
+.jobs li { display: grid; gap: .35rem; }
+.jobs time, .when { color: var(--plum-soft); font-size: .95rem; }
+.skills { display: grid; gap: 1rem; margin-top: 2rem; }
+.skills dt { font-weight: 600; }
+.skills dd { color: var(--plum-soft); }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.grid3 li, .grid2 li { display: grid; gap: .5rem; align-content: start; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; }
+
+.mentor { background: var(--lemon); }
+.mentor ul { align-self: start; border-bottom: 2px solid var(--plum); }
+.mentor li a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 1rem; border-top: 2px solid var(--plum); text-decoration: none; }
+.mentor li a:hover h3 { text-decoration: underline; }
+blockquote { font: 500 1.35rem/1.4 var(--display); }
+figcaption { margin-top: .6rem; }
+.quotes { display: grid; gap: 2rem; }
+
+.end { background: var(--plum); color: var(--paper); }
+.end .wrap { display: grid; gap: 2rem; }
+.mail { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.mail a { font: 700 clamp(1.15rem, 4vw, 2.4rem) var(--display); overflow-wrap: anywhere; color: var(--lemon); }
+.end .btn { border-color: var(--lilac); }
+.end .btn:hover { background: var(--lemon); color: var(--plum); }
+.end :focus-visible { outline-color: var(--lemon); }
+.social { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; }
+.social a { padding-block: .4rem; }
+
+@media (max-width: 800px) {
+  .links { display: none; }
+  .hero .wrap, .board, .two, .grid3, .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap { gap: 0; }
+  .facts dl { grid-template-columns: 1fr 1fr; }
+  .course { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; }
+  .ticks { --s: 4px; grid-row: 2; grid-column: 1 / -1; height: 14px; }
+  canvas { height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="#main">Arfin Parween</a>
+  <nav class="links" aria-label="Sections"><a href="#courses">Courses</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#mentoring">Mentoring</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1>Engineer by day. Teacher to 287K.</h1>
+    <p class="lead">I’m Arfin Parween Nezami, a software and data engineer in Bengaluru. On Start Practicing I teach the B.Tech subjects students find hardest, for free.</p>
+    <div class="actions"><a class="btn fill" href="https://www.youtube.com/@StartPracticing">Watch on YouTube</a><a class="btn" href="https://topmate.io/arfinparween">Book a session</a></div>
+  </div>
+  <div class="portrait"><img src="assets/arfin.jpg" width="1000" height="1000" alt="Arfin Parween at her desk, with a YouTube Silver Play Button and trophies on the shelf behind her"></div>
+</div></section>
+
+<section class="facts" aria-label="At a glance"><div class="wrap"><dl>
+  <div><dt>YouTube subscribers</dt><dd>287K</dd></div>
+  <div><dt>videos published</dt><dd>482</dd></div>
+  <div><dt>mentoring rating, 26 reviews</dt><dd>4.6 / 5</dd></div>
+  <div><dt>teaching on YouTube</dt><dd>Since 2019</dd></div>
+</dl></div></section>
+
+<section class="lesson band" id="lesson"><div class="wrap">
+  <div class="head"><h2>Start practicing right here</h2><p>Newton–Raphson finds a root by following the tangent line down to the axis, then repeating. Solve x³ − 2x − 5 = 0: pick a first guess and step through it.</p></div>
+  <div class="board">
+    <canvas id="plot" role="img" aria-label="Graph of x cubed minus 2x minus 5 with the tangent line for each Newton–Raphson step"></canvas>
+    <div class="panel">
+      <label for="guess"><span>First guess x₀ = <output id="gval" for="guess">3.80</output></span><input id="guess" type="range" min="1.25" max="3.9" step="0.05" value="3.8"></label>
+      <div class="actions"><button class="btn fill" id="step" type="button">Next step</button><button class="btn" id="reset" type="button">Start over</button></div>
+      <table><thead><tr><th scope="col">n</th><th scope="col">xₙ</th><th scope="col">f(xₙ)</th></tr></thead><tbody id="rows"></tbody></table>
+      <p class="hint" id="status" aria-live="polite"></p>
+      <p><a href="https://www.youtube.com/playlist?list=PL23dd-8zssJA0vFttl7D_SdBL_PRE7zrL">Learn the whole subject in 68 lessons</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="courses"><div class="wrap">
+  <div class="head"><h2>Free courses for your semester</h2><p class="soft">Each mark is one lesson. Pick the subject you have an exam in and start at lesson one.</p></div>
+  <div>
+<a class="course" href="https://www.youtube.com/playlist?list=PL23dd-8zssJAdGmsSofO4UaRyEXZDtm7a"><h3>Operation Research</h3><div class="ticks" style="--n:90"></div><span class="count">90 lessons</span></a>
+<a class="course" href="https://www.youtube.com/playlist?list=PL23dd-8zssJAWCWyLUx3Kd53lnvCpr-Ch"><h3>Data Structures and Algorithms</h3><div class="ticks" style="--n:69"></div><span class="count">69 lessons</span></a>
+<a class="course" href="https://www.youtube.com/playlist?list=PL23dd-8zssJA0vFttl7D_SdBL_PRE7zrL"><h3>Numerical Methods</h3><div class="ticks" style="--n:68"></div><span class="count">68 lessons</span></a>
+<a class="course" href="https://www.youtube.com/playlist?list=PL23dd-8zssJC0n4--rrdmbD4mROCcg5Uw"><h3>LeetCode Top SQL 50</h3><div class="ticks" style="--n:50"></div><span class="count">50 lessons</span></a>
+<a class="course" href="https://www.youtube.com/playlist?list=PL23dd-8zssJDbCZI4Rle3vuQokIAdiDdB"><h3>Operating Systems</h3><div class="ticks" style="--n:33"></div><span class="count">33 lessons</span></a>
+<a class="course" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCX0Zk8QVCGaNQDM3GgZO1N"><h3>Probability</h3><div class="ticks" style="--n:25"></div><span class="count">25 lessons</span></a>
+<a class="course" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCVs49qQpaNo-UnNqoVbzCE"><h3>Recurrence Relations</h3><div class="ticks" style="--n:14"></div><span class="count">14 lessons</span></a>
+<a class="course" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCSxJZ0OIHbFB95J5OWHr1P"><h3>MS Excel</h3><div class="ticks" style="--n:14"></div><span class="count">14 lessons</span></a>
+<a class="course" href="https://www.youtube.com/playlist?list=PL23dd-8zssJClFA2BkL2LbQ0ydCQv6ZpM"><h3>Time and Space Complexity</h3><div class="ticks" style="--n:11"></div><span class="count">11 lessons</span></a>
+  </div>
+  <p style="margin-top:2rem"><a href="https://www.youtube.com/@StartPracticing/playlists">See every playlist</a></p>
+</div></section>
+
+<section class="band tint" id="work"><div class="wrap two">
+  <div><h2>Work</h2>
+    <dl class="skills">
+      <div><dt>Languages</dt><dd>Python, Scala, Java, SQL</dd></div>
+      <div><dt>Data</dt><dd>Apache Spark, Airflow, Hadoop, PostgreSQL, data pipelines, data modelling</dd></div>
+      <div><dt>Cloud and AI</dt><dd>AWS, LLM fine-tuning</dd></div>
+    </dl>
+  </div>
+  <ol class="jobs">
+    <li><h3>Software Engineer, Ielektron Technologies</h3><p class="when">November 2024 to present</p><p>Working with a Mercedes-Benz client on Gen‑7 self-driving and the NVIDIA ecosystem.</p></li>
+    <li><h3>Mentor, Topmate</h3><p class="when">June 2024 to present</p><p>Career guidance, resume reviews and mock interviews for students and early-career engineers.</p></li>
+    <li><h3>Assistant System Engineer, Tata Consultancy Services</h3><p class="when">October 2021 to October 2023</p><p>Worked on projects for Nielsen Media and Disney+ Hotstar.</p></li>
+    <li><h3>B.Tech, Computer Science and Engineering</h3><p class="when">2017 to 2021</p><p>West Bengal University of Technology, Kolkata.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <div class="head"><h2>Open-source projects</h2></div>
+  <ul class="grid3">
+    <li><h3><a href="https://github.com/arfin-parween/proactive-ai-companion">Proactive AI Companion</a></h3><p>An AI companion that messages you first. It remembers your conversations and checks in through push notifications.</p><p class="when">FastAPI, SQLAlchemy, Llama 3.3, Web Push</p></li>
+    <li><h3><a href="https://github.com/arfin-parween/SQL-50-Leetcode-">SQL 50 LeetCode</a></h3><p>All fifty questions of the LeetCode SQL study plan, each with a video solution. Starred by 70 people on GitHub.</p><p class="when">SQL</p></li>
+    <li><h3><a href="https://github.com/arfin-parween/LLM-Notes">LLM Notes</a></h3><p>Visual notes on the transformer encoder and decoder, the embedding pipeline and the fine-tuning flow.</p><p class="when">Python, LLMs</p></li>
+  </ul>
+</div></section>
+
+<section class="band tint" id="talks"><div class="wrap two">
+  <h2>Talks and writing</h2>
+  <ul class="grid2">
+    <li><h3><a href="https://www.ted.com/tedx/events/68505">TEDxKARE</a></h3><p>Speaker at “The Big Bang: where an idea begins”, Krishnankoil, Tamil Nadu.</p><p class="when">October 2026</p></li>
+    <li><h3>Microsoft Reactor</h3><p>Speaker at a women-in-tech event.</p></li>
+    <li><h3><a href="https://medium.com/@arfinparween/memory-management-in-python-0e6caad03062">Memory Management in Python</a></h3><p class="when">Medium, May 2025</p></li>
+    <li><h3><a href="https://medium.com/@arfinparween/differences-between-a-data-warehouse-data-lake-and-delta-lake-953e125b71c5">Data Warehouse, Data Lake and Delta Lake</a></h3><p class="when">Medium, November 2024</p></li>
+  </ul>
+</div></section>
+
+<section class="band mentor" id="mentoring"><div class="wrap two">
+  <div class="quotes"><h2>Talk it through with me</h2>
+    <figure><blockquote>“Very helpful career guidance session. She explained everything in friendly and clear manner.”</blockquote><figcaption>Abhisek Paul, on Topmate</figcaption></figure>
+    <figure><blockquote>“Her advice was practical, motivating, and extremely helpful.”</blockquote><figcaption>Faiz Ahmad, on Topmate</figcaption></figure>
+  </div>
+  <ul>
+    <li><a href="https://topmate.io/arfinparween/1049800"><h3>Career guidance</h3><span>30 min call</span></a></li>
+    <li><a href="https://topmate.io/arfinparween/1049813"><h3>Resume review</h3><span>30 min call</span></a></li>
+    <li><a href="https://topmate.io/arfinparween/1049821"><h3>Mock interview</h3><span>60 min call</span></a></li>
+    <li><a href="https://topmate.io/arfinparween/335997"><h3>Ask me anything</h3><span>30 min call</span></a></li>
+    <li><a href="https://topmate.io/arfinparween/1026027/pay"><h3>Priority DM</h3><span>Reply in 2 days</span></a></li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="end band" id="contact"><div class="wrap">
+  <h2>Invite me to speak, collaborate or teach</h2>
+  <div class="mail"><a id="email" href="mailto:wbstartpracticing@gmail.com">wbstartpracticing@gmail.com</a><button class="btn" id="copy" type="button">Copy email</button></div>
+  <nav class="social" aria-label="Profiles"><a href="https://www.linkedin.com/in/arfin-parween/">LinkedIn</a><a href="https://www.youtube.com/@StartPracticing">YouTube</a><a href="https://www.instagram.com/arfin_nezami/">Instagram</a><a href="https://github.com/arfin-parween">GitHub</a><a href="https://medium.com/@arfinparween">Medium</a><a href="https://topmate.io/arfinparween">Topmate</a></nav>
+</div></footer>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const f = x => x ** 3 - 2 * x - 5, d = x => 3 * x * x - 2;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const cv = $('plot'), cx = cv.getContext('2d');
+  const X0 = 1, X1 = 4.1, Y0 = -12, Y1 = 60;
+  let xs;
+  const solved = () => Math.abs(f(xs[xs.length - 1])) < 1e-9;
+  const next = () => { const x = xs[xs.length - 1]; xs.push(x - f(x) / d(x)); };
+
+  function draw() {
+    const w = cv.clientWidth, h = cv.clientHeight, r = window.devicePixelRatio || 1;
+    cv.width = w * r; cv.height = h * r; cx.setTransform(r, 0, 0, r, 0, 0);
+    const px = x => (x - X0) / (X1 - X0) * w, py = y => h - (y - Y0) / (Y1 - Y0) * h;
+    const line = (a, b, c, e, col, lw, dash) => { cx.beginPath(); cx.setLineDash(dash || []); cx.moveTo(px(a), py(b)); cx.lineTo(px(c), py(e)); cx.strokeStyle = col; cx.lineWidth = lw; cx.stroke(); };
+    const lilac = css('--lilac'), lemon = css('--lemon'), paper = css('--paper');
+    line(X0, 0, X1, 0, lilac, 1);
+    cx.font = '14px "Instrument Sans", sans-serif'; cx.fillStyle = lilac; cx.textAlign = 'center';
+    for (const t of [1.5, 2, 2.5, 3, 3.5, 4]) { line(t, 0, t, -1.2, lilac, 1); cx.fillText(t, px(t), py(0) + (t < 2 ? -8 : 24)); }
+    cx.setLineDash([]); cx.beginPath();
+    for (let x = X0; x <= X1; x += .02) cx.lineTo(px(x), py(f(x)));
+    cx.strokeStyle = paper; cx.lineWidth = 3; cx.stroke();
+    xs.forEach((x, i) => {
+      line(x, 0, x, f(x), lilac, 1, [4, 4]);
+      if (i < xs.length - 1) line(x, f(x), xs[i + 1], 0, lemon, 2);
+      cx.beginPath(); cx.arc(px(x), py(f(x)), 5.5, 0, 7); cx.fillStyle = lemon; cx.fill();
+    });
+  }
+  function show() {
+    $('gval').textContent = (+$('guess').value).toFixed(2);
+    $('rows').innerHTML = xs.map((x, i) => { const y = f(x); return `<tr><td>${i}</td><td>${x.toFixed(6)}</td><td>${Math.abs(y) < 1e-9 ? '0' : Math.abs(y) < .001 ? y.toExponential(1) : y.toFixed(4)}</td></tr>`; }).join('');
+    $('step').disabled = solved();
+    $('status').textContent = solved() ? `Root found: x ≈ ${xs[xs.length - 1].toFixed(6)} after ${xs.length - 1} steps.` : '';
+    draw();
+  }
+  const reset = () => { xs = [+$('guess').value]; show(); };
+  $('guess').oninput = reset; $('reset').onclick = reset;
+  $('step').onclick = () => { next(); show(); };
+  reset(); next(); show();
+  addEventListener('resize', draw);
+  if (document.fonts) document.fonts.ready.then(draw);
+
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('email').textContent); $('copy').textContent = 'Copied'; setTimeout(() => { $('copy').textContent = 'Copy email'; }, 2000); }
+    catch (e) { getSelection().selectAllChildren($('email')); }
+  };
+})();
+</script>
+</body>
+</html>

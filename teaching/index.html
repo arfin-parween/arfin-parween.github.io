@@ -14,7 +14,9 @@
 <meta property="og:image" content="https://arfinparween.com/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b080f">
-<link rel="icon" href="../assets/icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <style>
 /* Layout: dark study desk. Floating menu, portrait at the top, then large panels that each hold one thing to use. */
 @font-face { font-family: "Atkinson Next"; src: url("../assets/fonts/atkinson-next.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
@@ -143,6 +145,44 @@ figcaption { margin-top: .4rem; color: var(--soft); }
 }
 @media (max-width: 370px) { .ticks { --s: 1.8px; } .nav { gap: .8rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:active, .tabs button:active { transform: none; } }
+
+/* Interactive layer: glow, gradient word, subject marquee, colour-coded courses, scroll reveal. */
+.hero { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); padding-bottom: 1.5rem; }
+.hero::before { content: ""; position: absolute; z-index: -1; right: -8rem; top: -8rem; width: 48rem; height: 32rem; background: radial-gradient(closest-side, rgb(183 154 255 / .2), transparent); pointer-events: none; }
+.hero h1 { max-width: 16ch; }
+.kicker { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.hl { background: linear-gradient(90deg, var(--accent), #ff9ad5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-c="core"] { --c: #8fd6a6; } [data-c="algo"] { --c: #b79aff; } [data-c="maths"] { --c: #ffc46b; } [data-c="sql"] { --c: #7cc7ff; }
+.subjects { overflow: hidden; margin-bottom: clamp(2.5rem, 6vw, 4rem); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.sj-row { display: flex; gap: .6rem; width: max-content; animation: sj 60s linear infinite; }
+.subjects:hover .sj-row, .subjects:focus-within .sj-row { animation-play-state: paused; }
+@keyframes sj { to { transform: translateX(calc(-50% - .3rem)); } }
+.chip { display: inline-flex; align-items: center; gap: .6rem; min-height: 52px; padding: 0 1.1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-weight: 700; text-decoration: none; white-space: nowrap; transition: border-color 160ms ease, transform 200ms var(--ease); }
+.chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.chip span { color: var(--soft); font-weight: 400; font-size: .9rem; }
+.tabs button:not([data-c="all"])::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: .5rem; border-radius: 50%; background: var(--c); vertical-align: middle; }
+.course { position: relative; overflow: hidden; box-shadow: inset 3px 0 0 var(--c); transition: background-color 140ms ease, transform 200ms var(--ease); }
+.course > .play { position: relative; grid-area: 1 / 2; justify-self: end; width: 30px; height: 30px; border-radius: 50%; background: var(--c); opacity: 0; transform: scale(.6); transition: opacity 160ms ease, transform 200ms var(--ease); }
+.course > .play::after { content: ""; position: absolute; margin: 9px 0 0 11px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--ink); }
+.course .ticks::before { transition: width 300ms var(--ease); }
+.book b { display: inline-block; margin-left: .6rem; color: var(--accent); transition: transform 200ms var(--ease); }
+.book a { transition: background-color 140ms ease, transform 200ms var(--ease); }
+.js .rv { opacity: 0; transform: translateY(22px); transition: opacity 650ms var(--ease), transform 650ms var(--ease); }
+.js .rv.in { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover { border-color: var(--c); transform: translateY(-2px); }
+  .course:hover { background: #241d2c; transform: translateY(-2px); }
+  .course:hover > .play { opacity: 1; transform: none; }
+  .course:hover > .pace { opacity: 0; }
+  .book a:hover { transform: translateX(4px); }
+  .book a:hover b { transform: translateX(4px); }
+}
+@media (max-width: 620px) { .chip { min-height: 46px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sj-row { animation: none; flex-wrap: wrap; width: auto; } .sj-row [aria-hidden="true"] { display: none; } .subjects { -webkit-mask-image: none; mask-image: none; }
+  .js .rv { opacity: 1; transform: none; transition: none; }
+  .chip, .course, .book a, .book b { transition: none; } .course:hover, .chip:hover, .book a:hover, .book a:hover b { transform: none; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "name": "Teaching · Arfin Parween", "url": "https://arfinparween.com/teaching/", "mainEntity": {"@id": "https://arfinparween.com/#person", "@type": "Person", "name": "Arfin Parween", "url": "https://arfinparween.com/"}}</script>
 </head>
@@ -155,36 +195,37 @@ figcaption { margin-top: .4rem; color: var(--soft); }
 <main id="main">
 <div class="wrap hero">
   <div class="intro">
-    <h1>B.Tech subjects, worked out step by step.</h1>
+    <span class="kicker">Start Practicing · free on YouTube</span>
+    <h1>B.Tech subjects, worked out <span class="hl">step by step</span>.</h1>
     <p>I’m Arfin, a software engineer in Bengaluru. I teach computer science free on my YouTube channel, Start Practicing, which has 287,000 subscribers.</p>
     <div class="acts"><a class="btn" href="#courses">Plan for your exam</a><a class="btn dim" href="#mentoring">Book a session</a></div>
   </div>
-  <img class="photo" src="../assets/arfin-1200.webp" srcset="../assets/arfin-640.webp 640w, ../assets/arfin-1200.webp 1200w" sizes="(max-width: 820px) 416px, 460px" width="1200" height="1200" fetchpriority="high" alt="Arfin Parween at a desk, with a YouTube Silver Play Button and trophies on the shelf behind">
 </div>
+<div class="subjects" aria-label="Courses"><div class="sj-row"><a class="chip" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJAdGmsSofO4UaRyEXZDtm7a"><i></i>Operation Research<span>90 lessons</span></a><a class="chip" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJAWCWyLUx3Kd53lnvCpr-Ch"><i></i>Data Structures and Algorithms<span>69 lessons</span></a><a class="chip" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJA0vFttl7D_SdBL_PRE7zrL"><i></i>Numerical Methods<span>68 lessons</span></a><a class="chip" data-c="sql" href="https://www.youtube.com/playlist?list=PL23dd-8zssJC0n4--rrdmbD4mROCcg5Uw"><i></i>LeetCode Top SQL 50<span>50 lessons</span></a><a class="chip" data-c="core" href="https://www.youtube.com/playlist?list=PL23dd-8zssJDbCZI4Rle3vuQokIAdiDdB"><i></i>Operating Systems<span>33 lessons</span></a><a class="chip" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCX0Zk8QVCGaNQDM3GgZO1N"><i></i>Probability<span>25 lessons</span></a><a class="chip" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCVs49qQpaNo-UnNqoVbzCE"><i></i>Recurrence Relations<span>14 lessons</span></a><a class="chip" data-c="sql" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCSxJZ0OIHbFB95J5OWHr1P"><i></i>MS Excel<span>14 lessons</span></a><a class="chip" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJClFA2BkL2LbQ0ydCQv6ZpM"><i></i>Time and Space Complexity<span>11 lessons</span></a><a class="chip" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJAdGmsSofO4UaRyEXZDtm7a" tabindex="-1" aria-hidden="true"><i></i>Operation Research<span>90 lessons</span></a><a class="chip" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJAWCWyLUx3Kd53lnvCpr-Ch" tabindex="-1" aria-hidden="true"><i></i>Data Structures and Algorithms<span>69 lessons</span></a><a class="chip" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJA0vFttl7D_SdBL_PRE7zrL" tabindex="-1" aria-hidden="true"><i></i>Numerical Methods<span>68 lessons</span></a><a class="chip" data-c="sql" href="https://www.youtube.com/playlist?list=PL23dd-8zssJC0n4--rrdmbD4mROCcg5Uw" tabindex="-1" aria-hidden="true"><i></i>LeetCode Top SQL 50<span>50 lessons</span></a><a class="chip" data-c="core" href="https://www.youtube.com/playlist?list=PL23dd-8zssJDbCZI4Rle3vuQokIAdiDdB" tabindex="-1" aria-hidden="true"><i></i>Operating Systems<span>33 lessons</span></a><a class="chip" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCX0Zk8QVCGaNQDM3GgZO1N" tabindex="-1" aria-hidden="true"><i></i>Probability<span>25 lessons</span></a><a class="chip" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCVs49qQpaNo-UnNqoVbzCE" tabindex="-1" aria-hidden="true"><i></i>Recurrence Relations<span>14 lessons</span></a><a class="chip" data-c="sql" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCSxJZ0OIHbFB95J5OWHr1P" tabindex="-1" aria-hidden="true"><i></i>MS Excel<span>14 lessons</span></a><a class="chip" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJClFA2BkL2LbQ0ydCQv6ZpM" tabindex="-1" aria-hidden="true"><i></i>Time and Space Complexity<span>11 lessons</span></a></div></div>
 
 <section id="courses"><div class="wrap">
-  <div class="head"><h2>How many days until your exam?</h2><p class="muted">Each mark is a lesson; the violet ones are day one.</p></div>
-  <div class="panel">
+  <div class="head rv"><h2>How many days until your exam?</h2><p class="muted">Each mark is a lesson; the violet ones are day one.</p></div>
+  <div class="rv panel">
     <div class="controls"><div class="tabs" role="group" aria-label="Filter courses"><button type="button" data-c="all" aria-pressed="true">All</button><button type="button" data-c="core" aria-pressed="false">Core CS</button><button type="button" data-c="algo" aria-pressed="false">Algorithms</button><button type="button" data-c="maths" aria-pressed="false">Maths</button><button type="button" data-c="sql" aria-pressed="false">SQL and Excel</button></div>
       <label for="days"><output class="days" id="dayval" for="days">14 days</output><input id="days" type="range" min="1" max="60" value="14" aria-label="Days until your exam"></label></div>
     <div id="list">
-<a class="course" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJAdGmsSofO4UaRyEXZDtm7a"><span><strong>Operation Research</strong></span><div class="ticks" style="--n:90;--k:7"></div><span class="pace">7 a day</span><span class="muted">90 lessons</span></a>
-<a class="course" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJAWCWyLUx3Kd53lnvCpr-Ch"><span><strong>Data Structures and Algorithms</strong></span><div class="ticks" style="--n:69;--k:5"></div><span class="pace">5 a day</span><span class="muted">69 lessons</span></a>
-<a class="course" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJA0vFttl7D_SdBL_PRE7zrL"><span><strong>Numerical Methods</strong></span><div class="ticks" style="--n:68;--k:5"></div><span class="pace">5 a day</span><span class="muted">68 lessons</span></a>
-<a class="course" data-c="sql" href="https://www.youtube.com/playlist?list=PL23dd-8zssJC0n4--rrdmbD4mROCcg5Uw"><span><strong>LeetCode Top SQL 50</strong></span><div class="ticks" style="--n:50;--k:4"></div><span class="pace">4 a day</span><span class="muted">50 lessons</span></a>
-<a class="course" data-c="core" href="https://www.youtube.com/playlist?list=PL23dd-8zssJDbCZI4Rle3vuQokIAdiDdB"><span><strong>Operating Systems</strong></span><div class="ticks" style="--n:33;--k:3"></div><span class="pace">3 a day</span><span class="muted">33 lessons</span></a>
-<a class="course" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCX0Zk8QVCGaNQDM3GgZO1N"><span><strong>Probability</strong></span><div class="ticks" style="--n:25;--k:2"></div><span class="pace">2 a day</span><span class="muted">25 lessons</span></a>
-<a class="course" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCVs49qQpaNo-UnNqoVbzCE"><span><strong>Recurrence Relations</strong></span><div class="ticks" style="--n:14;--k:1"></div><span class="pace">1 a day</span><span class="muted">14 lessons</span></a>
-<a class="course" data-c="sql" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCSxJZ0OIHbFB95J5OWHr1P"><span><strong>MS Excel</strong></span><div class="ticks" style="--n:14;--k:1"></div><span class="pace">1 a day</span><span class="muted">14 lessons</span></a>
-<a class="course" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJClFA2BkL2LbQ0ydCQv6ZpM"><span><strong>Time and Space Complexity</strong></span><div class="ticks" style="--n:11;--k:1"></div><span class="pace">1 a day</span><span class="muted">11 lessons</span></a>
+<a class="course" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJAdGmsSofO4UaRyEXZDtm7a"><span><strong>Operation Research</strong></span><div class="ticks" style="--n:90;--k:7"></div><span class="play" aria-hidden="true"></span><span class="pace">7 a day</span><span class="muted">90 lessons</span></a>
+<a class="course" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJAWCWyLUx3Kd53lnvCpr-Ch"><span><strong>Data Structures and Algorithms</strong></span><div class="ticks" style="--n:69;--k:5"></div><span class="play" aria-hidden="true"></span><span class="pace">5 a day</span><span class="muted">69 lessons</span></a>
+<a class="course" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJA0vFttl7D_SdBL_PRE7zrL"><span><strong>Numerical Methods</strong></span><div class="ticks" style="--n:68;--k:5"></div><span class="play" aria-hidden="true"></span><span class="pace">5 a day</span><span class="muted">68 lessons</span></a>
+<a class="course" data-c="sql" href="https://www.youtube.com/playlist?list=PL23dd-8zssJC0n4--rrdmbD4mROCcg5Uw"><span><strong>LeetCode Top SQL 50</strong></span><div class="ticks" style="--n:50;--k:4"></div><span class="play" aria-hidden="true"></span><span class="pace">4 a day</span><span class="muted">50 lessons</span></a>
+<a class="course" data-c="core" href="https://www.youtube.com/playlist?list=PL23dd-8zssJDbCZI4Rle3vuQokIAdiDdB"><span><strong>Operating Systems</strong></span><div class="ticks" style="--n:33;--k:3"></div><span class="play" aria-hidden="true"></span><span class="pace">3 a day</span><span class="muted">33 lessons</span></a>
+<a class="course" data-c="maths" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCX0Zk8QVCGaNQDM3GgZO1N"><span><strong>Probability</strong></span><div class="ticks" style="--n:25;--k:2"></div><span class="play" aria-hidden="true"></span><span class="pace">2 a day</span><span class="muted">25 lessons</span></a>
+<a class="course" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCVs49qQpaNo-UnNqoVbzCE"><span><strong>Recurrence Relations</strong></span><div class="ticks" style="--n:14;--k:1"></div><span class="play" aria-hidden="true"></span><span class="pace">1 a day</span><span class="muted">14 lessons</span></a>
+<a class="course" data-c="sql" href="https://www.youtube.com/playlist?list=PL23dd-8zssJCSxJZ0OIHbFB95J5OWHr1P"><span><strong>MS Excel</strong></span><div class="ticks" style="--n:14;--k:1"></div><span class="play" aria-hidden="true"></span><span class="pace">1 a day</span><span class="muted">14 lessons</span></a>
+<a class="course" data-c="algo" href="https://www.youtube.com/playlist?list=PL23dd-8zssJClFA2BkL2LbQ0ydCQv6ZpM"><span><strong>Time and Space Complexity</strong></span><div class="ticks" style="--n:11;--k:1"></div><span class="play" aria-hidden="true"></span><span class="pace">1 a day</span><span class="muted">11 lessons</span></a>
 <a class="every" href="https://www.youtube.com/@StartPracticing/playlists">All playlists on YouTube</a>
     </div>
   </div>
 </div></section>
 
 <section class="band" id="lesson"><div class="wrap">
-  <div class="head"><h2>Solve x³ − 2x − 5 = 0</h2><p class="muted">Newton–Raphson, from the Numerical Methods course</p></div>
-  <div class="panel lesson">
+  <div class="head rv"><h2>Solve x³ − 2x − 5 = 0</h2><p class="muted">Newton–Raphson, from the Numerical Methods course</p></div>
+  <div class="rv panel lesson">
   <div class="stage">
     <canvas id="plot" role="img" aria-label="Curve of x cubed minus 2x minus 5, with Newton–Raphson tangents leading from the first guess to the root"></canvas>
     <input id="guess" type="range" min="1.2" max="4" step="0.01" value="3.7" aria-label="First guess for Newton–Raphson">
@@ -196,18 +237,18 @@ figcaption { margin-top: .4rem; color: var(--soft); }
 
 
 <section class="band" id="mentoring"><div class="wrap">
-  <div class="head"><h2>Mentoring on Topmate</h2><p class="muted">Rated 4.6 out of 5 by 26 people</p></div>
-  <div class="panel mentor">
+  <div class="head rv"><h2>Mentoring on Topmate</h2><p class="muted">Rated 4.6 out of 5 by 26 people</p></div>
+  <div class="rv panel mentor">
     <div class="quotes">
       <figure><blockquote>“Very helpful career guidance session. She explained everything in friendly and clear manner.”</blockquote><figcaption>Abhisek Paul</figcaption></figure>
       <figure><blockquote>“Her advice was practical, motivating, and extremely helpful.”</blockquote><figcaption>Faiz Ahmad</figcaption></figure>
     </div>
     <ul class="book">
-    <li><a href="https://topmate.io/arfinparween/1049800"><h3>Career guidance</h3><span>30 minute call</span></a></li>
-    <li><a href="https://topmate.io/arfinparween/1049813"><h3>Resume review</h3><span>30 minute call</span></a></li>
-    <li><a href="https://topmate.io/arfinparween/1049821"><h3>Mock interview</h3><span>60 minute call</span></a></li>
-    <li><a href="https://topmate.io/arfinparween/335997"><h3>Ask me anything</h3><span>30 minute call</span></a></li>
-    <li><a href="https://topmate.io/arfinparween/1026027/pay"><h3>Priority DM</h3><span>Reply within 2 days</span></a></li>
+    <li><a href="https://topmate.io/arfinparween/1049800"><h3>Career guidance</h3><span>30 minute call <b aria-hidden="true">→</b></span></a></li>
+    <li><a href="https://topmate.io/arfinparween/1049813"><h3>Resume review</h3><span>30 minute call <b aria-hidden="true">→</b></span></a></li>
+    <li><a href="https://topmate.io/arfinparween/1049821"><h3>Mock interview</h3><span>60 minute call <b aria-hidden="true">→</b></span></a></li>
+    <li><a href="https://topmate.io/arfinparween/335997"><h3>Ask me anything</h3><span>30 minute call <b aria-hidden="true">→</b></span></a></li>
+    <li><a href="https://topmate.io/arfinparween/1026027/pay"><h3>Priority DM</h3><span>Reply within 2 days <b aria-hidden="true">→</b></span></a></li>
   </ul>
   </div>
 </div></section>
@@ -288,6 +329,13 @@ figcaption { margin-top: .4rem; color: var(--soft); }
     tabs.forEach(o => o.setAttribute('aria-pressed', o === b));
     document.querySelectorAll('.course').forEach(c => { c.hidden = b.dataset.c !== 'all' && c.dataset.c !== b.dataset.c; });
   }));
+
+  /* Reveal panels as they scroll in. */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  }
 
   let timer;
   $('copy').addEventListener('click', async () => {

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talks, podcasts and events · Arfin Parween</title>
+<meta name="description" content="Talks, podcasts and events by Arfin Parween: TEDxKARE, the GeekyAnts podcast, Microsoft Build Bengaluru, OpenSearch User Group at Blinkit, Microsoft Reactor and college sessions on AI and data engineering.">
+<link rel="canonical" href="https://arfinparween.com/talks/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Talks, podcasts and events · Arfin Parween">
+<meta property="og:description" content="TEDx, podcasts, Microsoft and OpenSearch meetups, and college sessions on AI and data engineering.">
+<meta property="og:url" content="https://arfinparween.com/talks/">
+<meta property="og:image" content="https://arfinparween.com/assets/events/talk-tedx.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b080f">
+<link rel="icon" href="../assets/icon.png">
+<style>
+/* Talks page: same palette and type as the portfolio, with more motion. */
+@font-face { font-family: "Atkinson Next"; src: url("../assets/fonts/atkinson-next.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --bg: #0b080f; --panel: #141018; --row: #1c1722; --line: #30283a; --fg: #f6f2fa; --soft: #b5a9c2;
+  --accent: #b79aff; --ink: #190d33; --ok: #8fd6a6; --pink: #ff9ad5;
+  --body: "Atkinson Next", Verdana, sans-serif; --ease: cubic-bezier(.23, 1, .32, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: var(--accent); color: var(--ink); }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+p, li { text-wrap: pretty; }
+a { color: inherit; text-decoration-color: #6b5a80; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 20px; top: 8px; z-index: 30; padding: .7rem 1rem; background: var(--row); }
+.muted { color: var(--soft); }
+.col { max-width: 64rem; margin-inline: auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1.5rem; }
+.top .name { font-weight: 700; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; color: var(--soft); }
+.top nav a { text-decoration: none; padding-block: .35rem; }
+.top nav a:hover { color: var(--fg); }
+.btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .3rem 1.1rem; border-radius: 10px; background: var(--row); border: 1px solid var(--line); font-weight: 700; text-decoration: none; transition: background-color 160ms ease, transform 160ms ease; }
+.btn.go { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.btn:hover { background: #2a2233; }
+.btn.go:hover { background: #cbb6ff; }
+.btn:active { transform: scale(.97); }
+section { padding-top: clamp(3rem, 7vw, 4.5rem); }
+h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .8rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--line); font: 700 1.35rem/1.2 var(--body); letter-spacing: -.01em; }
+h2 small { font: 400 .95rem var(--body); color: var(--soft); }
+h3 { font: 700 1.1rem/1.35 var(--body); }
+.kicker { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.go { color: var(--accent); font-weight: 700; }
+.go > span { display: inline-block; transition: transform 200ms var(--ease); }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+.filters button { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: 0 .95rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--soft); font: 400 .95rem var(--body); cursor: pointer; transition: background-color 140ms ease, transform 140ms ease; }
+.filters button b { min-width: 1.5em; padding: 0 .4em; border-radius: 999px; background: var(--row); color: var(--fg); font-size: .82rem; text-align: center; font-variant-numeric: tabular-nums; }
+.filters button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); font-weight: 700; }
+.filters button[aria-pressed="true"] b { background: var(--bg); color: var(--fg); }
+.filters button:active { transform: scale(.97); }
+
+/* Hero: soft glow, gradient headline, live counters. */
+.hero { position: relative; isolation: isolate; padding-block: clamp(1.5rem, 5vw, 3rem) 0; }
+.hero::before { content: ""; position: absolute; z-index: -1; left: 40%; top: -6rem; width: 46rem; height: 30rem; background: radial-gradient(closest-side, rgb(183 154 255 / .2), transparent); pointer-events: none; }
+.hero h1 { max-width: 15ch; font: 700 clamp(2.4rem, 7vw, 4.2rem)/1.04 var(--body); letter-spacing: -.035em; }
+.hl { background: linear-gradient(90deg, var(--accent), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lede { max-width: 44rem; margin-top: 1rem; color: var(--soft); font-size: 1.15rem; }
+.cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+
+/* Photo marquee: two rows drifting in opposite directions; hover pauses, click opens the viewer. */
+.marquee { display: grid; gap: .6rem; margin-top: 2.6rem; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.mq-row { display: flex; gap: .6rem; width: max-content; animation: mq 90s linear infinite; }
+.mq-row.rev { animation-direction: reverse; animation-duration: 110s; }
+.marquee:hover .mq-row, .marquee:focus-within .mq-row { animation-play-state: paused; }
+@keyframes mq { to { transform: translateX(calc(-50% - .3rem)); } }
+.mq-row button { flex: none; height: 10rem; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--row); cursor: zoom-in; }
+.mq-row img { display: block; height: 100%; width: auto; transition: transform 400ms var(--ease), filter 200ms ease; }
+
+/* Timeline: one talk per row, card on one side, date on the other; the line fills as you scroll. */
+.tl { position: relative; display: grid; gap: 1.3rem; }
+.tl::before, .tl::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; margin-left: -1px; border-radius: 2px; }
+.tl::before { bottom: 0; background: var(--line); }
+.tl::after { height: calc(var(--p, 1) * 100%); background: linear-gradient(var(--accent), var(--pink)); }
+.tl-year { position: relative; z-index: 1; display: flex; justify-content: center; }
+.tl-year span { padding: .2rem .95rem; border-radius: 999px; background: var(--accent); color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tl [hidden] { display: none; }
+.tk { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem minmax(0, 1fr); align-items: center; }
+.tk-dot { grid-row: 1; grid-column: 2; justify-self: center; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); transition: transform 300ms var(--ease), background-color 300ms ease, box-shadow 300ms ease; }
+.tk.on .tk-dot { background: var(--accent); box-shadow: 0 0 0 6px rgb(183 154 255 / .18); }
+.tk-when { grid-row: 1; color: var(--soft); font-variant-numeric: tabular-nums; }
+.tk-when b { display: block; color: var(--fg); font-size: 2.2rem; line-height: 1; letter-spacing: -.03em; }
+.tk.l .tk-card { grid-column: 1; } .tk.l .tk-when { grid-column: 3; }
+.tk.r .tk-card { grid-column: 3; } .tk.r .tk-when { grid-column: 1; text-align: right; }
+.tk-card { grid-row: 1; display: grid; grid-template-columns: 40% minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); text-decoration: none; transition: transform 250ms var(--ease), border-color 200ms ease, box-shadow 250ms ease; }
+.tk-card img { width: 100%; height: 100%; min-height: 10rem; object-fit: cover; display: block; background: var(--row); transition: transform 500ms var(--ease); }
+.tk-body { display: grid; gap: .35rem; align-content: start; padding: .95rem 1.05rem 1rem; }
+.tk-body h3 { font-size: 1rem; }
+.tk-place { color: var(--soft); font-size: .9rem; }
+.tl.anim .tk-card, .tl.anim .tk-when { opacity: 0; transform: translateY(22px); transition: opacity 600ms var(--ease), transform 600ms var(--ease), border-color 200ms ease, box-shadow 250ms ease; }
+.tl.anim .tk-when { transition-delay: 80ms; }
+.tl.anim .tk.in .tk-card, .tl.anim .tk.in .tk-when { opacity: 1; transform: none; }
+
+/* Gallery: masonry, caption on hover, items pop back in after filtering. */
+.gallery { columns: 4 13rem; column-gap: .7rem; }
+.gallery li { break-inside: avoid; margin-bottom: .7rem; animation: pop 450ms var(--ease) both; }
+.gallery li[hidden] { display: none; }
+@keyframes pop { from { opacity: 0; transform: scale(.94); } }
+.gallery button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--row); cursor: zoom-in; }
+.gallery img { display: block; width: 100%; height: auto; max-height: 26rem; object-fit: cover; transition: transform 500ms var(--ease); }
+.gallery .cap { position: absolute; inset: auto 0 0; padding: 2.2rem .8rem .7rem; background: linear-gradient(transparent, rgb(8 5 12 / .92)); color: #fff; font-size: .88rem; line-height: 1.35; text-align: left; opacity: 0; transform: translateY(8px); transition: opacity 250ms ease, transform 250ms var(--ease); }
+
+/* Viewer with a thumbnail strip. */
+.lightbox { width: min(94vw, 1200px); max-height: 94vh; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: #000; color: var(--fg); overflow: visible; }
+.lightbox::backdrop { background: rgb(5 3 8 / .88); backdrop-filter: blur(8px); }
+.lightbox[open] { display: grid; animation: lb-in 260ms var(--ease); }
+@keyframes lb-in { from { opacity: 0; transform: scale(.96); } }
+.lightbox figure { display: grid; }
+.lightbox img { width: 100%; max-height: calc(94vh - 10rem); object-fit: contain; border-radius: 16px 16px 0 0; }
+.lightbox img.swap { animation: fade 300ms ease; }
+@keyframes fade { from { opacity: .2; } }
+.lb-cap { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 1.1rem; background: var(--panel); color: var(--soft); }
+.lb-cap b { color: var(--fg); font-weight: 400; }
+.lb-strip { display: flex; gap: .4rem; padding: .2rem 1.1rem .9rem; overflow-x: auto; background: var(--panel); border-radius: 0 0 16px 16px; scrollbar-width: thin; }
+.lb-strip button { flex: none; width: 68px; height: 48px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: var(--row); cursor: pointer; opacity: .55; transition: opacity 160ms ease, border-color 160ms ease; }
+.lb-strip button[aria-current] { border-color: var(--accent); opacity: 1; }
+.lb-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lb-btn { position: absolute; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgb(255 255 255 / .25); border-radius: 50%; background: rgb(11 8 15 / .75); color: #fff; font: 400 1.7rem/1 var(--body); cursor: pointer; }
+.lb-prev { left: .7rem; top: 40%; } .lb-next { right: .7rem; top: 40%; } .lb-close { right: .7rem; top: .7rem; font-size: 1.5rem; }
+
+/* Invite band. */
+.invite { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.2rem 2rem; align-items: center; padding: clamp(1.4rem, 4vw, 2.2rem); border: 1px solid #4a3d59; border-radius: 20px; background: radial-gradient(120% 140% at 100% 0%, rgb(183 154 255 / .22), transparent 55%), var(--panel); }
+.invite h2 { display: block; margin: .3rem 0 .5rem; padding: 0; border: 0; font-size: clamp(1.5rem, 3.4vw, 2.1rem); letter-spacing: -.02em; }
+.invite p { color: var(--soft); max-width: 40rem; }
+.invite .cta { margin-top: 0; justify-content: flex-end; }
+footer { padding-block: clamp(3rem, 7vw, 4.5rem) 3rem; color: #7d6d8e; font-size: .95rem; }
+footer .col { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  .mq-row button:hover img { transform: scale(1.06); }
+  .tk-card:hover { transform: translateY(-4px); border-color: #5b4a70; box-shadow: 0 16px 34px -16px rgb(0 0 0 / .8); }
+  .tk-card:hover img, .gallery button:hover img { transform: scale(1.05); }
+  .tk-card:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .22em; }
+  .tk-card:hover .go > span { transform: translateX(4px); }
+  .tk:hover .tk-dot { transform: scale(1.3); }
+  .gallery button:hover .cap { opacity: 1; transform: none; }
+  .lb-btn:hover { background: var(--accent); color: var(--ink); }
+  .lb-strip button:hover { opacity: 1; }
+}
+@media (max-width: 860px) {
+    .invite { grid-template-columns: minmax(0, 1fr); }
+  .invite .cta { justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .feature { grid-template-columns: minmax(0, 1fr); }
+  .mq-row button { height: 7.5rem; }
+  .tl::before, .tl::after { left: 8px; }
+  .tl-year { justify-content: flex-start; }
+  .tk, .tk.l, .tk.r { grid-template-columns: 16px minmax(0, 1fr); column-gap: 1rem; row-gap: .4rem; }
+  .tk-dot { grid-column: 1; grid-row: 1; align-self: center; }
+  .tk.l .tk-when, .tk.r .tk-when { grid-column: 2; grid-row: 1; text-align: left; }
+  .tk-when b { display: inline; font-size: 1.05rem; }
+  .tk.l .tk-card, .tk.r .tk-card { grid-column: 2; grid-row: 2; grid-template-columns: minmax(0, 1fr); }
+  .tk-card img { height: auto; aspect-ratio: 16 / 9; min-height: 0; }
+  .lb-prev, .lb-next { top: auto; bottom: 7.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mq-row { animation: none; } .mq-row .dup { display: none; } .marquee { overflow-x: auto; }
+  .gallery li, .lightbox[open], .lightbox img.swap { animation: none; }
+  .tl.anim .tk-card, .tl.anim .tk-when { opacity: 1; transform: none; }
+  .tk-card, .tk-card img, .gallery img, .mq-row img, .tk-dot { transition: none; }
+  .tk-card:hover, .tk-card:hover img, .gallery button:hover img, .mq-row button:hover img { transform: none; }
+}
+.feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.vid { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.vid-play { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
+.vid-play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 400ms cubic-bezier(.23, 1, .32, 1), opacity 200ms ease; }
+.play { position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; border-radius: 50%; background: rgb(11 8 15 / .72); border: 2px solid rgb(255 255 255 / .85); backdrop-filter: blur(4px); transition: transform 200ms cubic-bezier(.23, 1, .32, 1), background-color 200ms ease; }
+.play::after { content: ""; position: absolute; left: 27px; top: 21px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent #fff; }
+.vid-badge { position: absolute; left: .8rem; top: .8rem; padding: .15rem .6rem; border-radius: 999px; background: rgb(11 8 15 / .78); color: #fff; font-size: .8rem; font-weight: 700; letter-spacing: .04em; }
+.vid iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.vid-body { display: grid; gap: .4rem; align-content: start; padding: 1.1rem 1.2rem 1.2rem; }
+.vid-body p { color: var(--soft); font-size: .97rem; }
+.vid-links { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+.vid .go { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .vid-play:hover img { transform: scale(1.03); opacity: .9; }
+  .vid-play:hover .play { transform: scale(1.1); background: var(--accent); }
+}
+@media (max-width: 760px) { .feature { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .vid-play img, .play { transition: none; } .vid-play:hover img, .vid-play:hover .play { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="col">
+<header class="top">
+  <a class="name" href="/">Arfin Parween</a>
+  <nav aria-label="Sections"><a href="/">Portfolio</a><a href="#videos">Videos</a><a href="#timeline">Talks</a><a href="#photos">Photos</a><a href="#invite">Invite me</a></nav>
+</header>
+</div>
+<main id="main">
+<div class="col">
+<div class="hero">
+  <span class="kicker">Talks, podcasts and events</span>
+  <h1>Sharing what I build, <span class="hl">on stage</span>.</h1>
+  <p class="lede">From the TEDxKARE stage and the GeekyAnts podcast to Microsoft Build, OpenSearch meetups and college classrooms, I talk about agentic AI, data engineering and open source.</p>
+  <div class="cta"><a class="btn go" href="#videos">Watch the TEDx talk <span aria-hidden="true">▶</span></a><a class="btn" href="#invite">Invite me to speak</a></div>
+</div>
+</div>
+
+<div class="marquee" aria-label="Event photos">
+    <div class="mq-row"><button type="button" data-full="../assets/events/tedx-5.webp" aria-label="Open photo: On the TEDxKARE stage, October 2026"><img src="../assets/events/tedx-5-sm.webp" width="600" height="400" alt=""></button><button type="button" data-full="../assets/events/tedx-6.webp" aria-label="Open photo: Receiving the speaker memento at TEDxKARE"><img src="../assets/events/tedx-6-sm.webp" width="600" height="400" alt=""></button><button type="button" data-full="../assets/events/tedx-3.webp" aria-label="Open photo: TEDxKARE speaker poster"><img src="../assets/events/tedx-3-sm.webp" width="600" height="800" alt=""></button><button type="button" data-full="../assets/events/tedx-1.webp" aria-label="Open photo: At TEDxKARE, Krishnankoil"><img src="../assets/events/tedx-1-sm.webp" width="600" height="450" alt=""></button><button type="button" data-full="../assets/events/opensearch-blinkit-3.webp" aria-label="Open photo: A full room at the OpenSearch User Group meetup, Blinkit office"><img src="../assets/events/opensearch-blinkit-3-sm.webp" width="600" height="440" alt=""></button><button type="button" data-full="../assets/events/opensearch-blinkit-4.webp" aria-label="Open photo: OpenSearch User Group Bengaluru, November 2026"><img src="../assets/events/opensearch-blinkit-4-sm.webp" width="600" height="395" alt=""></button><button type="button" data-full="../assets/events/ms-group-2.webp" aria-label="Open photo: With fellow speakers at Microsoft Build Bengaluru"><img src="../assets/events/ms-group-2-sm.webp" width="600" height="276" alt=""></button><button type="button" data-full="../assets/events/ms-group-7.webp" aria-label="Open photo: Microsoft Build Bengaluru, TechNexus Community"><img src="../assets/events/ms-group-7-sm.webp" width="600" height="450" alt=""></button><button type="button" data-full="../assets/events/ms-reactor-1.webp" aria-label="Open photo: At Microsoft Reactor, Bengaluru"><img src="../assets/events/ms-reactor-1-sm.webp" width="600" height="600" alt=""></button><button type="button" data-full="../assets/events/ms-reactor-3.webp" aria-label="Open photo: Women in Tech at Microsoft Reactor, May 2025"><img src="../assets/events/ms-reactor-3-sm.webp" width="600" height="450" alt=""></button><button type="button" data-full="../assets/events/tedx-5.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/tedx-5-sm.webp" width="600" height="400" alt=""></button><button type="button" data-full="../assets/events/tedx-6.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/tedx-6-sm.webp" width="600" height="400" alt=""></button><button type="button" data-full="../assets/events/tedx-3.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/tedx-3-sm.webp" width="600" height="800" alt=""></button><button type="button" data-full="../assets/events/tedx-1.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/tedx-1-sm.webp" width="600" height="450" alt=""></button><button type="button" data-full="../assets/events/opensearch-blinkit-3.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/opensearch-blinkit-3-sm.webp" width="600" height="440" alt=""></button><button type="button" data-full="../assets/events/opensearch-blinkit-4.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/opensearch-blinkit-4-sm.webp" width="600" height="395" alt=""></button><button type="button" data-full="../assets/events/ms-group-2.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/ms-group-2-sm.webp" width="600" height="276" alt=""></button><button type="button" data-full="../assets/events/ms-group-7.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/ms-group-7-sm.webp" width="600" height="450" alt=""></button><button type="button" data-full="../assets/events/ms-reactor-1.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/ms-reactor-1-sm.webp" width="600" height="600" alt=""></button><button type="button" data-full="../assets/events/ms-reactor-3.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/ms-reactor-3-sm.webp" width="600" height="450" alt=""></button></div>
+    <div class="mq-row rev"><button type="button" data-full="../assets/events/college-workshop-3.webp" aria-label="Open photo: Agentic AI workshop, East Point College"><img src="../assets/events/college-workshop-3-sm.webp" width="600" height="682" alt=""></button><button type="button" data-full="../assets/events/college-cyber-1.webp" aria-label="Open photo: Cybersecurity session, T. John Group of Institutions"><img src="../assets/events/college-cyber-1-sm.webp" width="600" height="450" alt=""></button><button type="button" data-full="../assets/events/yt-collective-1.webp" aria-label="Open photo: YouTube Creator Collective, Hyderabad, 2026"><img src="../assets/events/yt-collective-1-sm.webp" width="600" height="268" alt=""></button><button type="button" data-full="../assets/events/yt-collective2-1.webp" aria-label="Open photo: Gifts from the YouTube Creator Collective, 2024"><img src="../assets/events/yt-collective2-1-sm.webp" width="600" height="600" alt=""></button><button type="button" data-full="../assets/events/yt-200k-1.webp" aria-label="Open photo: Celebrating 200K subscribers on Start Practicing"><img src="../assets/events/yt-200k-1-sm.webp" width="600" height="600" alt=""></button><button type="button" data-full="../assets/events/gittogether-1.webp" aria-label="Open photo: GitTogether Bengaluru, open-source meetup"><img src="../assets/events/gittogether-1-sm.webp" width="600" height="1333" alt=""></button><button type="button" data-full="../assets/events/de-meetup-1.webp" aria-label="Open photo: Data Engineering Meetup Bangalore 2025"><img src="../assets/events/de-meetup-1-sm.webp" width="600" height="400" alt=""></button><button type="button" data-full="../assets/events/invited-riseher-1.webp" aria-label="Open photo: Launch of the RiseHER Collective"><img src="../assets/events/invited-riseher-1-sm.webp" width="600" height="450" alt=""></button><button type="button" data-full="../assets/events/nokia-1.webp" aria-label="Open photo: AI Security session at Nokia, Bengaluru"><img src="../assets/events/nokia-1-sm.webp" width="600" height="600" alt=""></button><button type="button" data-full="../assets/events/college-workshop-3.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/college-workshop-3-sm.webp" width="600" height="682" alt=""></button><button type="button" data-full="../assets/events/college-cyber-1.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/college-cyber-1-sm.webp" width="600" height="450" alt=""></button><button type="button" data-full="../assets/events/yt-collective-1.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/yt-collective-1-sm.webp" width="600" height="268" alt=""></button><button type="button" data-full="../assets/events/yt-collective2-1.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/yt-collective2-1-sm.webp" width="600" height="600" alt=""></button><button type="button" data-full="../assets/events/yt-200k-1.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/yt-200k-1-sm.webp" width="600" height="600" alt=""></button><button type="button" data-full="../assets/events/gittogether-1.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/gittogether-1-sm.webp" width="600" height="1333" alt=""></button><button type="button" data-full="../assets/events/de-meetup-1.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/de-meetup-1-sm.webp" width="600" height="400" alt=""></button><button type="button" data-full="../assets/events/invited-riseher-1.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/invited-riseher-1-sm.webp" width="600" height="450" alt=""></button><button type="button" data-full="../assets/events/nokia-1.webp" tabindex="-1" aria-hidden="true" class="dup"><img src="../assets/events/nokia-1-sm.webp" width="600" height="600" alt=""></button></div>
+</div>
+
+<div class="col">
+<section id="videos">
+  <h2>Watch <small>TEDx talk and podcast</small></h2>
+  <div class="feature">
+    <div class="vid" data-yt="k1MwkK0CuA4" data-title="Every Big Idea Starts as an Approximation, TEDxKARE">
+      <button type="button" class="vid-play" aria-label="Play my TEDx talk"><img src="../assets/events/talk-tedx.webp" width="800" height="450" alt=""><span class="play" aria-hidden="true"></span><span class="vid-badge">TEDx</span></button>
+      <div class="vid-body"><span class="kicker">TEDx talk · TEDxKARE · Oct 2026</span><h3>Every big idea starts as an approximation</h3><p>My first TEDx talk: bringing my love for mathematics to the stage, and an idea that goes beyond numbers.</p><a class="go" href="https://youtu.be/k1MwkK0CuA4">Watch on YouTube <span aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="vid" data-yt="Oig8ZNHUksQ" data-title="GeekyAnts podcast episode 17">
+      <button type="button" class="vid-play" aria-label="Play the GeekyAnts podcast episode"><img src="../assets/events/talk-geekyants.webp" width="800" height="450" alt=""><span class="play" aria-hidden="true"></span><span class="vid-badge">Podcast</span></button>
+      <div class="vid-body"><span class="kicker">Podcast · GeekyAnts · Episode 17 · Oct 2026</span><h3>Stop hiring more developers: product thinking in the AI era</h3><p>A conversation with Rahul on why great engineering is measured by building the right thing, not by how fast you build.</p><span class="vid-links"><a class="go" href="https://youtu.be/Oig8ZNHUksQ">Full episode <span aria-hidden="true">→</span></a><a class="go" href="https://youtube.com/shorts/XqgTy2y-5_I">Watch the short <span aria-hidden="true">→</span></a></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2>Every talk <small>newest first</small></h2>
+  <div class="filters" role="group" aria-label="Filter talks" id="tkfilters">
+    <button type="button" data-f="all" aria-pressed="true">All <b>8</b></button>
+    <button type="button" data-f="industry" aria-pressed="false">Meetups and industry <b>4</b></button>
+    <button type="button" data-f="college" aria-pressed="false">Colleges and FDPs <b>4</b></button>
+  </div>
+  <!-- To add a talk: add it to the TALKS list in the build script, or copy one <li class="tk"> block (data-tag "industry" or "college"). -->
+  <ol class="tl">
+    <li class="tl-year" data-year="2026"><span>2026</span></li>
+    <li class="tk l" id="t-opensearch" data-tag="industry" data-year="2026"><span class="tk-when"><b>Nov</b> 2026</span><i class="tk-dot" aria-hidden="true"></i><a class="tk-card" href="https://www.linkedin.com/posts/arfin-parween_opensearch-aiagents-bengaluru-ugcPost-7531206443585142784-BD5i/"><img src="../assets/events/talk-opensearch-blinkit.webp" loading="lazy" alt=""><span class="tk-body"><span class="kicker">Meetup and industry</span><h3>Building an autonomous AI engineer with OpenClaw and OpenSearch</h3><span class="tk-place">OpenSearch User Group Bengaluru, hosted at Blinkit</span><span class="go">Read the post <span aria-hidden="true">→</span></span></span></a></li>
+    <li class="tk r" id="t-ms-build" data-tag="industry" data-year="2026"><span class="tk-when"><b>Jul</b> 2026</span><i class="tk-dot" aria-hidden="true"></i><a class="tk-card" href="https://www.linkedin.com/feed/update/urn:li:activity:7477927930766000128/"><img src="../assets/events/talk-ms-build.webp" loading="lazy" alt=""><span class="tk-body"><span class="kicker">Meetup and industry</span><h3>Building enterprise voice agents using LLMs</h3><span class="tk-place">Microsoft Build Bengaluru, with the TechNexus Community</span><span class="go">Read the post <span aria-hidden="true">→</span></span></span></a></li>
+    <li class="tk l" id="t-ms-agentic" data-tag="industry" data-year="2026"><span class="tk-when"><b>Apr</b> 2026</span><i class="tk-dot" aria-hidden="true"></i><a class="tk-card" href="https://www.linkedin.com/posts/arfin-parween_agenticai-artificialintelligence-futureofai-ugcPost-7454024689967857665-3QFf/"><img src="../assets/events/talk-ms-agentic.webp" loading="lazy" alt=""><span class="tk-body"><span class="kicker">Meetup and industry</span><h3>The future of AI: from chatbots to autonomous agents</h3><span class="tk-place">Microsoft, Bengaluru</span><span class="go">Read the post <span aria-hidden="true">→</span></span></span></a></li>
+    <li class="tk r" id="t-tjohn" data-tag="college" data-year="2026"><span class="tk-when"><b>Apr</b> 2026</span><i class="tk-dot" aria-hidden="true"></i><a class="tk-card" href="https://www.linkedin.com/posts/arfin-parween_cybersecurity-techtalk-learning-ugcPost-7447642073773740033-knYG/"><img src="../assets/events/talk-tjohn.webp" loading="lazy" alt=""><span class="tk-body"><span class="kicker">College and FDP</span><h3>Cybersecurity strategy</h3><span class="tk-place">T. John Group of Institutions, Bengaluru</span><span class="go">Read the post <span aria-hidden="true">→</span></span></span></a></li>
+    <li class="tk l" id="t-ms-fdp" data-tag="college" data-year="2026"><span class="tk-when"><b>Mar</b> 2026</span><i class="tk-dot" aria-hidden="true"></i><a class="tk-card" href="https://www.linkedin.com/posts/arfin-parween_agenticai-fdp-genai-ugcPost-7434445918663270400-vRjS/"><img src="../assets/events/talk-ms-fdp.webp" loading="lazy" alt=""><span class="tk-body"><span class="kicker">College and FDP</span><h3>Agentic AI: planning, tools and actions (Faculty Development Programme)</h3><span class="tk-place">Microsoft Luxor, Bengaluru</span><span class="go">Read the post <span aria-hidden="true">→</span></span></span></a></li>
+    <li class="tk r" id="t-ramaiah" data-tag="college" data-year="2026"><span class="tk-when"><b>Feb</b> 2026</span><i class="tk-dot" aria-hidden="true"></i><a class="tk-card" href="https://www.linkedin.com/posts/arfin-parween_ai-healthcareai-medicalimaging-ugcPost-7424411436321435648-Optf/"><img src="../assets/events/talk-ramaiah.webp" loading="lazy" alt=""><span class="tk-body"><span class="kicker">College and FDP</span><h3>AI-driven healthcare systems (Faculty Development Programme)</h3><span class="tk-place">Department of CSE, Ramaiah Institute of Technology</span><span class="go">Read the post <span aria-hidden="true">→</span></span></span></a></li>
+    <li class="tl-year" data-year="2025"><span>2025</span></li>
+    <li class="tk l" id="t-eastpoint" data-tag="college" data-year="2025"><span class="tk-when"><b>Nov</b> 2025</span><i class="tk-dot" aria-hidden="true"></i><a class="tk-card" href="https://www.linkedin.com/posts/arfin-parween_agenticai-artificialintelligence-workshop-ugcPost-7397956742195703808--0Lr/"><img src="../assets/events/talk-eastpoint.webp" loading="lazy" alt=""><span class="tk-body"><span class="kicker">College and FDP</span><h3>Workshop on agentic AI with LLMs and CrewAI</h3><span class="tk-place">East Point College of Engineering and Technology</span><span class="go">Read the post <span aria-hidden="true">→</span></span></span></a></li>
+    <li class="tk r" id="t-ms-reactor" data-tag="industry" data-year="2025"><span class="tk-when"><b>May</b> 2025</span><i class="tk-dot" aria-hidden="true"></i><a class="tk-card" href="https://www.linkedin.com/posts/arfin-parween_womenintech-microsoftreactor-techtalk-ugcPost-7332038866599665667-y0iO/"><img src="../assets/events/card-ms-reactor-stage.webp" loading="lazy" alt=""><span class="tk-body"><span class="kicker">Meetup and industry</span><h3>Data engineering, at the Women in Tech event</h3><span class="tk-place">Microsoft Reactor, Bengaluru</span><span class="go">Read the post <span aria-hidden="true">→</span></span></span></a></li>
+  </ol>
+</section>
+
+<section id="photos">
+  <h2>On stage and in the community <small>tap a photo to open it</small></h2>
+  <div class="filters" role="group" aria-label="Filter photos" id="galfilters">
+    <button type="button" data-f="all" aria-pressed="true">All <b>21</b></button>
+    <button type="button" data-f="talks" aria-pressed="false">Talks <b>13</b></button>
+    <button type="button" data-f="youtube" aria-pressed="false">YouTube <b>4</b></button>
+    <button type="button" data-f="community" aria-pressed="false">Community <b>4</b></button>
+  </div>
+  <ul class="gallery">
+      <li data-tag="talks"><button type="button" data-full="../assets/events/tedx-5.webp" data-cap="On the TEDxKARE stage, October 2026" aria-label="Open photo: On the TEDxKARE stage, October 2026"><img src="../assets/events/tedx-5-sm.webp" width="600" height="400" loading="lazy" alt="On the TEDxKARE stage, October 2026"><span class="cap" aria-hidden="true">On the TEDxKARE stage, October 2026</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/tedx-6.webp" data-cap="Receiving the speaker memento at TEDxKARE" aria-label="Open photo: Receiving the speaker memento at TEDxKARE"><img src="../assets/events/tedx-6-sm.webp" width="600" height="400" loading="lazy" alt="Receiving the speaker memento at TEDxKARE"><span class="cap" aria-hidden="true">Receiving the speaker memento at TEDxKARE</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/tedx-3.webp" data-cap="TEDxKARE speaker poster" aria-label="Open photo: TEDxKARE speaker poster"><img src="../assets/events/tedx-3-sm.webp" width="600" height="800" loading="lazy" alt="TEDxKARE speaker poster"><span class="cap" aria-hidden="true">TEDxKARE speaker poster</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/tedx-1.webp" data-cap="At TEDxKARE, Krishnankoil" aria-label="Open photo: At TEDxKARE, Krishnankoil"><img src="../assets/events/tedx-1-sm.webp" width="600" height="450" loading="lazy" alt="At TEDxKARE, Krishnankoil"><span class="cap" aria-hidden="true">At TEDxKARE, Krishnankoil</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/opensearch-blinkit-3.webp" data-cap="A full room at the OpenSearch User Group meetup, Blinkit office" aria-label="Open photo: A full room at the OpenSearch User Group meetup, Blinkit office"><img src="../assets/events/opensearch-blinkit-3-sm.webp" width="600" height="440" loading="lazy" alt="A full room at the OpenSearch User Group meetup, Blinkit office"><span class="cap" aria-hidden="true">A full room at the OpenSearch User Group meetup, Blinkit office</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/opensearch-blinkit-4.webp" data-cap="OpenSearch User Group Bengaluru, November 2026" aria-label="Open photo: OpenSearch User Group Bengaluru, November 2026"><img src="../assets/events/opensearch-blinkit-4-sm.webp" width="600" height="395" loading="lazy" alt="OpenSearch User Group Bengaluru, November 2026"><span class="cap" aria-hidden="true">OpenSearch User Group Bengaluru, November 2026</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/ms-group-2.webp" data-cap="With fellow speakers at Microsoft Build Bengaluru" aria-label="Open photo: With fellow speakers at Microsoft Build Bengaluru"><img src="../assets/events/ms-group-2-sm.webp" width="600" height="276" loading="lazy" alt="With fellow speakers at Microsoft Build Bengaluru"><span class="cap" aria-hidden="true">With fellow speakers at Microsoft Build Bengaluru</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/ms-group-7.webp" data-cap="Microsoft Build Bengaluru, TechNexus Community" aria-label="Open photo: Microsoft Build Bengaluru, TechNexus Community"><img src="../assets/events/ms-group-7-sm.webp" width="600" height="450" loading="lazy" alt="Microsoft Build Bengaluru, TechNexus Community"><span class="cap" aria-hidden="true">Microsoft Build Bengaluru, TechNexus Community</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/ms-reactor-stage.webp" data-cap="Speaking on data engineering at Microsoft Reactor, Bengaluru" aria-label="Open photo: Speaking on data engineering at Microsoft Reactor, Bengaluru"><img src="../assets/events/ms-reactor-stage-sm.webp" width="600" height="799" loading="lazy" alt="Speaking on data engineering at Microsoft Reactor, Bengaluru"><span class="cap" aria-hidden="true">Speaking on data engineering at Microsoft Reactor, Bengaluru</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/ms-reactor-1.webp" data-cap="At Microsoft Reactor, Bengaluru" aria-label="Open photo: At Microsoft Reactor, Bengaluru"><img src="../assets/events/ms-reactor-1-sm.webp" width="600" height="600" loading="lazy" alt="At Microsoft Reactor, Bengaluru"><span class="cap" aria-hidden="true">At Microsoft Reactor, Bengaluru</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/ms-reactor-3.webp" data-cap="Women in Tech at Microsoft Reactor, May 2025" aria-label="Open photo: Women in Tech at Microsoft Reactor, May 2025"><img src="../assets/events/ms-reactor-3-sm.webp" width="600" height="450" loading="lazy" alt="Women in Tech at Microsoft Reactor, May 2025"><span class="cap" aria-hidden="true">Women in Tech at Microsoft Reactor, May 2025</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/college-workshop-3.webp" data-cap="Agentic AI workshop, East Point College" aria-label="Open photo: Agentic AI workshop, East Point College"><img src="../assets/events/college-workshop-3-sm.webp" width="600" height="682" loading="lazy" alt="Agentic AI workshop, East Point College"><span class="cap" aria-hidden="true">Agentic AI workshop, East Point College</span></button></li>
+      <li data-tag="talks"><button type="button" data-full="../assets/events/college-cyber-1.webp" data-cap="Cybersecurity session, T. John Group of Institutions" aria-label="Open photo: Cybersecurity session, T. John Group of Institutions"><img src="../assets/events/college-cyber-1-sm.webp" width="600" height="450" loading="lazy" alt="Cybersecurity session, T. John Group of Institutions"><span class="cap" aria-hidden="true">Cybersecurity session, T. John Group of Institutions</span></button></li>
+      <li data-tag="youtube"><button type="button" data-full="../assets/events/yt-hyderabad.webp" data-cap="YouTube Creator Collective meetup, Hyderabad, 2026" aria-label="Open photo: YouTube Creator Collective meetup, Hyderabad, 2026"><img src="../assets/events/yt-hyderabad-sm.webp" width="600" height="800" loading="lazy" alt="YouTube Creator Collective meetup, Hyderabad, 2026"><span class="cap" aria-hidden="true">YouTube Creator Collective meetup, Hyderabad, 2026</span></button></li>
+      <li data-tag="youtube"><button type="button" data-full="../assets/events/yt-collective-1.webp" data-cap="YouTube Creator Collective, Hyderabad, 2026" aria-label="Open photo: YouTube Creator Collective, Hyderabad, 2026"><img src="../assets/events/yt-collective-1-sm.webp" width="600" height="268" loading="lazy" alt="YouTube Creator Collective, Hyderabad, 2026"><span class="cap" aria-hidden="true">YouTube Creator Collective, Hyderabad, 2026</span></button></li>
+      <li data-tag="youtube"><button type="button" data-full="../assets/events/yt-collective2-1.webp" data-cap="Gifts from the YouTube Creator Collective, 2024" aria-label="Open photo: Gifts from the YouTube Creator Collective, 2024"><img src="../assets/events/yt-collective2-1-sm.webp" width="600" height="600" loading="lazy" alt="Gifts from the YouTube Creator Collective, 2024"><span class="cap" aria-hidden="true">Gifts from the YouTube Creator Collective, 2024</span></button></li>
+      <li data-tag="youtube"><button type="button" data-full="../assets/events/yt-200k-1.webp" data-cap="Celebrating 200K subscribers on Start Practicing" aria-label="Open photo: Celebrating 200K subscribers on Start Practicing"><img src="../assets/events/yt-200k-1-sm.webp" width="600" height="600" loading="lazy" alt="Celebrating 200K subscribers on Start Practicing"><span class="cap" aria-hidden="true">Celebrating 200K subscribers on Start Practicing</span></button></li>
+      <li data-tag="community"><button type="button" data-full="../assets/events/gittogether-1.webp" data-cap="GitTogether Bengaluru, open-source meetup" aria-label="Open photo: GitTogether Bengaluru, open-source meetup"><img src="../assets/events/gittogether-1-sm.webp" width="600" height="1333" loading="lazy" alt="GitTogether Bengaluru, open-source meetup"><span class="cap" aria-hidden="true">GitTogether Bengaluru, open-source meetup</span></button></li>
+      <li data-tag="community"><button type="button" data-full="../assets/events/de-meetup-1.webp" data-cap="Data Engineering Meetup Bangalore 2025" aria-label="Open photo: Data Engineering Meetup Bangalore 2025"><img src="../assets/events/de-meetup-1-sm.webp" width="600" height="400" loading="lazy" alt="Data Engineering Meetup Bangalore 2025"><span class="cap" aria-hidden="true">Data Engineering Meetup Bangalore 2025</span></button></li>
+      <li data-tag="community"><button type="button" data-full="../assets/events/invited-riseher-1.webp" data-cap="Launch of the RiseHER Collective" aria-label="Open photo: Launch of the RiseHER Collective"><img src="../assets/events/invited-riseher-1-sm.webp" width="600" height="450" loading="lazy" alt="Launch of the RiseHER Collective"><span class="cap" aria-hidden="true">Launch of the RiseHER Collective</span></button></li>
+      <li data-tag="community"><button type="button" data-full="../assets/events/nokia-1.webp" data-cap="AI Security session at Nokia, Bengaluru" aria-label="Open photo: AI Security session at Nokia, Bengaluru"><img src="../assets/events/nokia-1-sm.webp" width="600" height="600" loading="lazy" alt="AI Security session at Nokia, Bengaluru"><span class="cap" aria-hidden="true">AI Security session at Nokia, Bengaluru</span></button></li>
+  </ul>
+</section>
+
+<section id="invite">
+  <div class="invite">
+    <div><span class="kicker">Speaking</span><h2>Want me at your event?</h2><p>I speak on agentic AI, data engineering and open source at conferences, meetups, colleges and faculty development programmes, in person in Bengaluru or online.</p></div>
+    <div class="cta"><a class="btn go" href="mailto:hello@arfinparween.com?subject=Talk%20or%20workshop%20invitation">Invite me to speak</a><a class="btn" href="/">See my portfolio</a></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer><div class="col"><span>© 2026 Arfin Parween</span><a href="mailto:hello@arfinparween.com">hello@arfinparween.com</a></div></footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <figure><img alt=""><figcaption class="lb-cap"></figcaption></figure>
+  <div class="lb-strip"></div>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>
+  <button type="button" class="lb-btn lb-close" aria-label="Close">×</button>
+</dialog>
+<script>
+(function () {
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Videos load from YouTube only when pressed. */
+  document.querySelectorAll('.vid').forEach(v => v.querySelector('.vid-play').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0`;
+    f.title = v.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    v.querySelector('.vid-play').replaceWith(f);
+  }));
+
+  /* Timeline: filter, re-alternate sides, hide empty years, reveal on scroll, fill the line. */
+  const tl = document.querySelector('.tl'), tks = $$('.tk', tl), years = $$('.tl-year', tl);
+  const layout = () => {
+    tks.filter(t => !t.hidden).forEach((t, i) => { t.classList.toggle('l', i % 2 === 0); t.classList.toggle('r', i % 2 === 1); });
+    years.forEach(y => { y.hidden = !tks.some(t => !t.hidden && t.dataset.year === y.dataset.year); });
+    fill();
+  };
+  const tbs = $$('#tkfilters button');
+  tbs.forEach(b => b.addEventListener('click', () => {
+    tbs.forEach(o => o.setAttribute('aria-pressed', o === b));
+    tks.forEach(t => { t.hidden = b.dataset.f !== 'all' && t.dataset.tag !== b.dataset.f; });
+    layout();
+  }));
+  const fill = () => {
+    const r = tl.getBoundingClientRect(), mid = innerHeight * .6;
+    tl.style.setProperty('--p', Math.max(0, Math.min(1, (mid - r.top) / r.height)).toFixed(4));
+    tks.forEach(t => { const b = t.getBoundingClientRect(); t.classList.toggle('on', b.top + b.height / 2 < mid); });
+  };
+  addEventListener('scroll', () => requestAnimationFrame(fill), { passive: true });
+  addEventListener('resize', fill);
+  fill();
+  if (!still && 'IntersectionObserver' in window) {
+    tl.classList.add('anim');
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    tks.forEach(t => io.observe(t));
+  }
+
+  /* Gallery filter. */
+  const gbs = $$('#galfilters button'), gitems = $$('.gallery li');
+  gbs.forEach(b => b.addEventListener('click', () => {
+    gbs.forEach(o => o.setAttribute('aria-pressed', o === b));
+    gitems.forEach(li => { li.hidden = b.dataset.f !== 'all' && li.dataset.tag !== b.dataset.f; });
+  }));
+
+  /* Viewer: arrows, keys, swipe, thumbnail strip. Opens from the gallery or the marquee. */
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-cap'), strip = lb.querySelector('.lb-strip');
+  let shots = [], at = 0;
+  const show = i => {
+    at = (i + shots.length) % shots.length; const b = shots[at];
+    lbImg.classList.remove('swap'); void lbImg.offsetWidth; lbImg.classList.add('swap');
+    lbImg.src = b.dataset.full; lbImg.alt = b.dataset.cap;
+    lbCap.innerHTML = ''; const c = document.createElement('b'); c.textContent = b.dataset.cap; const n = document.createElement('span'); n.textContent = `${at + 1} / ${shots.length}`; lbCap.append(c, n);
+    $$('button', strip).forEach((t, k) => k === at ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+    const cur = strip.children[at]; if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth' });
+  };
+  const open = full => {
+    let list = $$('.gallery li:not([hidden]) button'), i = list.findIndex(b => b.dataset.full === full);
+    if (i < 0) { list = $$('.gallery button'); i = list.findIndex(b => b.dataset.full === full); }
+    shots = list;
+    strip.innerHTML = '';
+    shots.forEach((b, k) => {
+      const t = document.createElement('button'); t.type = 'button'; t.setAttribute('aria-label', `Photo ${k + 1}: ${b.dataset.cap}`);
+      const im = document.createElement('img'); im.src = b.querySelector('img').src; im.alt = ''; t.append(im);
+      t.addEventListener('click', () => show(k)); strip.append(t);
+    });
+    lb.showModal(); show(Math.max(0, i));
+  };
+  $$('.gallery button, .mq-row button').forEach(b => b.addEventListener('click', () => open(b.dataset.full)));
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(at - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(at + 1));
+  lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  let sx = null;
+  lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); sx = null; });
+})();
+</script>
+</body>
+</html>

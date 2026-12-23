@@ -190,6 +190,43 @@ h3 { font: 700 1.1rem/1.35 var(--body); }
 }
 @media (max-width: 760px) { .collab { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .collab a, .collab .go span { transition: none; } .collab a:hover { transform: none; } }
+.feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.vid { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.vid-play { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
+.vid-play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 400ms cubic-bezier(.23, 1, .32, 1), opacity 200ms ease; }
+.play { position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; border-radius: 50%; background: rgb(11 8 15 / .72); border: 2px solid rgb(255 255 255 / .85); backdrop-filter: blur(4px); transition: transform 200ms cubic-bezier(.23, 1, .32, 1), background-color 200ms ease; }
+.play::after { content: ""; position: absolute; left: 27px; top: 21px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent #fff; }
+.vid-badge { position: absolute; left: .8rem; top: .8rem; padding: .15rem .6rem; border-radius: 999px; background: rgb(11 8 15 / .78); color: #fff; font-size: .8rem; font-weight: 700; letter-spacing: .04em; }
+.vid iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.vid-body { display: grid; gap: .4rem; align-content: start; padding: 1.1rem 1.2rem 1.2rem; }
+.vid-body p { color: var(--soft); font-size: .97rem; }
+.vid-links { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+.vid .go { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .vid-play:hover img { transform: scale(1.03); opacity: .9; }
+  .vid-play:hover .play { transform: scale(1.1); background: var(--accent); }
+}
+@media (max-width: 760px) { .feature { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .vid-play img, .play { transition: none; } .vid-play:hover img, .vid-play:hover .play { transform: none; } }
+.tkmini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.tkmini a { display: grid; grid-template-rows: auto 1fr; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-decoration: none; transition: transform 200ms cubic-bezier(.23, 1, .32, 1), border-color 200ms ease; }
+.tkmini img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--row); transition: transform 400ms cubic-bezier(.23, 1, .32, 1); }
+.tkmini div { display: grid; gap: .25rem; align-content: start; padding: .75rem .85rem .9rem; }
+.tkmini .kicker { font-size: .72rem; }
+.tkmini h3 { font-size: .95rem; }
+.tkmini p { color: var(--soft); font-size: .85rem; }
+.all-talks { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; margin-top: 1rem; padding: 1rem 1.2rem; border: 1px dashed #4a3d59; border-radius: 14px; }
+.all-talks p { color: var(--soft); }
+.all-talks .btn { gap: .45rem; }
+.all-talks p b { color: var(--fg); }
+.writing { margin-top: 1.8rem; }
+.writing h3 { margin-bottom: .4rem; }
+@media (hover: hover) and (pointer: fine) {
+  .tkmini a:hover { transform: translateY(-3px); border-color: #5b4a70; }
+  .tkmini a:hover img { transform: scale(1.05); }
+}
+@media (max-width: 760px) { .tkmini { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .tkmini a, .tkmini img { transition: none; } .tkmini a:hover, .tkmini a:hover img { transform: none; } }
 .teach { display: grid; gap: .8rem; justify-items: start; padding: 1.3rem; border: 1px dashed #4a3d59; border-radius: 16px; }
 
 footer { padding-block: clamp(3rem, 7vw, 4.5rem) 3rem; }
@@ -383,13 +420,32 @@ footer { padding-block: clamp(3rem, 7vw, 4.5rem) 3rem; }
 </section>
 
 <section id="talks">
-  <h2>Talks and writing</h2>
-  <ul class="plain">
-    <li><a href="https://www.ted.com/tedx/events/68505">TEDxKARE</a><span class="muted">Talk · Krishnankoil, Oct 2026</span></li>
-    <li><span>Microsoft Reactor, women-in-tech event</span><span class="muted">Talk</span></li>
-    <li><a href="https://medium.com/@arfinparween/memory-management-in-python-0e6caad03062">Memory Management in Python</a><span class="muted">Article · May 2025</span></li>
-    <li><a href="https://medium.com/@arfinparween/differences-between-a-data-warehouse-data-lake-and-delta-lake-953e125b71c5">Data Warehouse, Data Lake and Delta Lake</a><span class="muted">Article · Nov 2024</span></li>
+  <h2>Talks, podcasts and events</h2>
+  <div class="feature">
+    <div class="vid" data-yt="k1MwkK0CuA4" data-title="Every Big Idea Starts as an Approximation, TEDxKARE">
+      <button type="button" class="vid-play" aria-label="Play my TEDx talk"><img src="assets/events/talk-tedx.webp" width="800" height="450" alt=""><span class="play" aria-hidden="true"></span><span class="vid-badge">TEDx</span></button>
+      <div class="vid-body"><span class="kicker">TEDx talk · TEDxKARE · Oct 2026</span><h3>Every big idea starts as an approximation</h3><p>My first TEDx talk: bringing my love for mathematics to the stage, and an idea that goes beyond numbers.</p><a class="go" href="https://youtu.be/k1MwkK0CuA4">Watch on YouTube <span aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="vid" data-yt="Oig8ZNHUksQ" data-title="GeekyAnts podcast episode 17">
+      <button type="button" class="vid-play" aria-label="Play the GeekyAnts podcast episode"><img src="assets/events/talk-geekyants.webp" width="800" height="450" alt=""><span class="play" aria-hidden="true"></span><span class="vid-badge">Podcast</span></button>
+      <div class="vid-body"><span class="kicker">Podcast · GeekyAnts · Episode 17 · Oct 2026</span><h3>Stop hiring more developers: product thinking in the AI era</h3><p>A conversation with Rahul on why great engineering is measured by building the right thing, not by how fast you build.</p><span class="vid-links"><a class="go" href="https://youtu.be/Oig8ZNHUksQ">Full episode <span aria-hidden="true">→</span></a><a class="go" href="https://youtube.com/shorts/XqgTy2y-5_I">Watch the short <span aria-hidden="true">→</span></a></span></div>
+    </div>
+  </div>
+  <ul class="tkmini">
+    <li><a href="/talks/#t-opensearch"><img src="assets/events/talk-opensearch-blinkit.webp" loading="lazy" alt=""><div><span class="kicker">Nov 2026</span><h3>Building an autonomous AI engineer with OpenClaw and OpenSearch</h3><p>OpenSearch User Group Bengaluru, hosted at Blinkit</p></div></a></li>
+    <li><a href="/talks/#photos"><img src="assets/events/card-yt-hyderabad.webp" loading="lazy" alt=""><div><span class="kicker">Aug 2026</span><h3>YouTube Creator Collective</h3><p>Invited as a creator, Hyderabad</p></div></a></li>
+    <li><a href="/talks/#t-ramaiah"><img src="assets/events/talk-ramaiah.webp" loading="lazy" alt=""><div><span class="kicker">Feb 2026</span><h3>AI-driven healthcare systems (Faculty Development Programme)</h3><p>Department of CSE, Ramaiah Institute of Technology</p></div></a></li>
+    <li><a href="/talks/#t-ms-reactor"><img src="assets/events/card-ms-reactor-stage.webp" loading="lazy" alt=""><div><span class="kicker">May 2025</span><h3>Data engineering, at the Women in Tech event</h3><p>Microsoft Reactor, Bengaluru</p></div></a></li>
   </ul>
+  <div class="all-talks"><p><b>More talks and event photos:</b> Microsoft, OpenSearch, college sessions and YouTube creator meetups.</p><a class="btn go" href="/talks/">See all talks and photos <span aria-hidden="true">→</span></a></div>
+
+  <div class="writing">
+    <h3>Writing</h3>
+    <ul class="plain">
+      <li><a href="https://medium.com/@arfinparween/memory-management-in-python-0e6caad03062">Memory Management in Python</a><span class="muted">Article · May 2025</span></li>
+      <li><a href="https://medium.com/@arfinparween/differences-between-a-data-warehouse-data-lake-and-delta-lake-953e125b71c5">Data Warehouse, Data Lake and Delta Lake</a><span class="muted">Article · Nov 2024</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="teaching">
@@ -513,6 +569,14 @@ footer { padding-block: clamp(3rem, 7vw, 4.5rem) 3rem; }
     ex.classList.add('anim');
     new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { ex.classList.add('seen'); o.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' }).observe(ex);
   } else ex.classList.add('seen');
+
+  /* Talks teaser: videos load from YouTube only when pressed. */
+  document.querySelectorAll('.vid').forEach(v => v.querySelector('.vid-play').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0`;
+    f.title = v.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    v.querySelector('.vid-play').replaceWith(f);
+  }));
 
   let timer;
   $('copy').addEventListener('click', async () => {

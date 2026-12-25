@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open source contributions · Arfin Parween</title>
+<meta name="description" content="Open source pull requests by Arfin Parween (Arfin Parween Nezami) to Apache Airflow, Apache Spark, CPython, Kubernetes, OpenSearch, rea and more, with live status from GitHub.">
+<link rel="canonical" href="https://arfinparween.com/open-source/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open source contributions · Arfin Parween">
+<meta property="og:description" content="Pull requests to Apache Airflow, Apache Spark, CPython, Kubernetes, OpenSearch and more.">
+<meta property="og:url" content="https://arfinparween.com/open-source/">
+<meta property="og:image" content="https://arfinparween.com/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b080f">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+@font-face { font-family: "Atkinson Next"; src: url("../assets/fonts/atkinson-next.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --bg: #0b080f; --panel: #141018; --row: #1c1722; --line: #30283a; --fg: #f6f2fa; --soft: #b5a9c2;
+  --accent: #b79aff; --ink: #190d33; --ok: #8fd6a6; --pink: #ff9ad5;
+  --body: "Atkinson Next", Verdana, sans-serif; --ease: cubic-bezier(.23, 1, .32, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: var(--accent); color: var(--ink); }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+p, li { text-wrap: pretty; }
+a { color: inherit; text-decoration-color: #6b5a80; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 20px; top: 8px; z-index: 30; padding: .7rem 1rem; background: var(--row); }
+.muted { color: var(--soft); }
+.col { max-width: 64rem; margin-inline: auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1.5rem; }
+.top .name { font-weight: 700; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; color: var(--soft); }
+.top nav a { text-decoration: none; padding-block: .35rem; }
+.top nav a:hover { color: var(--fg); }
+.btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .3rem 1.1rem; border-radius: 10px; background: var(--row); border: 1px solid var(--line); font-weight: 700; text-decoration: none; transition: background-color 160ms ease, transform 160ms ease; }
+.btn.go { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.btn:hover { background: #2a2233; }
+.btn.go:hover { background: #cbb6ff; }
+.btn:active { transform: scale(.97); }
+section { padding-top: clamp(3rem, 7vw, 4.5rem); }
+h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .8rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--line); font: 700 1.35rem/1.2 var(--body); letter-spacing: -.01em; }
+h2 small { font: 400 .95rem var(--body); color: var(--soft); }
+h3 { font: 700 1.1rem/1.35 var(--body); }
+.kicker { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.go { color: var(--accent); font-weight: 700; }
+.go > span { display: inline-block; transition: transform 200ms var(--ease); }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+.filters button { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: 0 .95rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--soft); font: 400 .95rem var(--body); cursor: pointer; transition: background-color 140ms ease, transform 140ms ease; }
+.filters button b { min-width: 1.5em; padding: 0 .4em; border-radius: 999px; background: var(--row); color: var(--fg); font-size: .82rem; text-align: center; font-variant-numeric: tabular-nums; }
+.filters button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); font-weight: 700; }
+.filters button[aria-pressed="true"] b { background: var(--bg); color: var(--fg); }
+.filters button:active { transform: scale(.97); }
+.filters button[hidden], .empty[hidden] { display: none; }
+
+/* Hero: soft glow, gradient headline, live counters. */
+.hero { position: relative; isolation: isolate; padding-block: clamp(1.5rem, 5vw, 3rem) 0; }
+.hero::before { content: ""; position: absolute; z-index: -1; left: 40%; top: -6rem; width: 46rem; height: 30rem; background: radial-gradient(closest-side, rgb(183 154 255 / .2), transparent); pointer-events: none; }
+.hero h1 { max-width: 15ch; font: 700 clamp(2.4rem, 7vw, 4.2rem)/1.04 var(--body); letter-spacing: -.035em; }
+.hl { background: linear-gradient(90deg, var(--accent), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lede { max-width: 44rem; margin-top: 1rem; color: var(--soft); font-size: 1.15rem; }
+.cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+
+.prs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.pr[hidden] { display: none; }
+.more { display: flex; justify-content: center; margin-top: 1.1rem; }
+.more .btn { gap: .45rem; }
+.pr a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: .9rem; align-items: start; height: 100%; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-decoration: none; transition: transform 200ms cubic-bezier(.23, 1, .32, 1), border-color 200ms ease; }
+.pr img { width: 40px; height: 40px; border-radius: 10px; background: #fff; }
+.pr-body { display: grid; gap: .25rem; min-width: 0; }
+.pr .repo { font-weight: 700; overflow-wrap: anywhere; }
+.pr .num { color: var(--soft); font-weight: 400; }
+.pr p { color: var(--soft); font-size: .95rem; }
+.diff { display: flex; align-items: center; gap: .5rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.diff:empty { display: none; }
+.diff .add { color: var(--ok); } .diff .del { color: #f08a8a; }
+.diff i { display: inline-flex; gap: 2px; } .diff i s { width: 8px; height: 8px; border-radius: 2px; background: var(--line); text-decoration: none; }
+.diff i s.a { background: var(--ok); } .diff i s.d { background: #f08a8a; }
+.tag { padding: .1rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 700; border: 1px solid var(--line); color: var(--soft); white-space: nowrap; }
+.tag.merged { color: var(--ok); border-color: #3b5c47; background: rgb(143 214 166 / .08); }
+.tag.closed { color: #f08a8a; border-color: #6b3a3a; }
+@media (hover: hover) and (pointer: fine) {
+  .pr a:hover { transform: translateY(-3px); border-color: #5b4a70; }
+  .pr a:hover .repo { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .22em; }
+  .filters button:not([aria-pressed="true"]):hover { background: var(--row); }
+}
+@media (max-width: 760px) { .prs { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .pr a { transition: none; } .pr a:hover { transform: none; } }
+footer { padding-block: clamp(3rem, 7vw, 4.5rem) 3rem; color: #7d6d8e; font-size: .95rem; }
+footer .col { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+
+/* Page extras: project chips with logos, card date, staggered entrance, refilter pop. */
+.pr .when { color: #8f80a0; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.orgs { display: flex; flex-wrap: wrap; gap: .5rem; margin: -.4rem 0 1.4rem; }
+.orgs button { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: 0 .9rem 0 .4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--soft); font: 400 .92rem var(--body); cursor: pointer; transition: border-color 160ms ease, transform 160ms ease, color 160ms ease; }
+.orgs img { width: 26px; height: 26px; border-radius: 50%; background: #fff; }
+.orgs button[aria-pressed="true"] { border-color: var(--accent); color: var(--fg); box-shadow: 0 0 0 3px rgb(183 154 255 / .18); }
+.orgs button:active { transform: scale(.97); }
+.prs .pr { animation: pop 450ms var(--ease) both; }
+.prs .pr:nth-child(2) { animation-delay: 40ms; } .prs .pr:nth-child(3) { animation-delay: 80ms; } .prs .pr:nth-child(4) { animation-delay: 120ms; }
+.prs .pr:nth-child(5) { animation-delay: 160ms; } .prs .pr:nth-child(6) { animation-delay: 200ms; } .prs .pr:nth-child(n+7) { animation-delay: 240ms; }
+@keyframes pop { from { opacity: 0; transform: translateY(14px); } }
+.empty { padding: 1.4rem; border: 1px dashed #4a3d59; border-radius: 14px; color: var(--soft); }
+.cta-band { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.2rem 2rem; align-items: center; padding: clamp(1.4rem, 4vw, 2.2rem); border: 1px solid #4a3d59; border-radius: 20px; background: radial-gradient(120% 140% at 100% 0%, rgb(183 154 255 / .22), transparent 55%), var(--panel); }
+.cta-band h2 { display: block; margin: .3rem 0 .5rem; padding: 0; border: 0; font-size: clamp(1.4rem, 3.2vw, 1.9rem); }
+.cta-band p { color: var(--soft); }
+@media (hover: hover) and (pointer: fine) { .orgs button:not([aria-pressed="true"]):hover { border-color: #5b4a70; color: var(--fg); } }
+@media (max-width: 760px) { .cta-band { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .prs .pr { animation: none; } .orgs button { transition: none; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "name": "Open source contributions · Arfin Parween", "url": "https://arfinparween.com/open-source/", "mainEntity": {"@id": "https://arfinparween.com/#person", "@type": "Person", "name": "Arfin Parween", "url": "https://arfinparween.com/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="col">
+<header class="top">
+  <a class="name" href="/">Arfin Parween</a>
+  <nav aria-label="Sections"><a href="/">Portfolio</a><a href="#prs">Pull requests</a><a href="/talks/">Talks</a><a href="https://github.com/arfin-parween">GitHub</a></nav>
+</header>
+</div>
+<main id="main">
+<div class="col">
+<div class="hero">
+  <span class="kicker">Open source</span>
+  <h1>Small fixes in <span class="hl">big projects</span>.</h1>
+  <p class="lede">My pull requests to Apache Airflow, Apache Spark, CPython, Kubernetes, OpenSearch and more. Merged work first, then open pull requests, newest first. Status and line counts update live from GitHub.</p>
+  <div class="cta"><a class="btn go" href="https://github.com/arfin-parween">My GitHub profile</a><a class="btn" href="/">Back to portfolio</a></div>
+</div>
+
+<section id="prs">
+  <h2>Every pull request <small>status live from GitHub</small></h2>
+  <div class="filters" role="group" aria-label="Filter by status" id="states">
+    <button type="button" data-f="all" aria-pressed="true">All <b data-count="all">10</b></button>
+    <button type="button" data-f="merged" aria-pressed="false">Merged <b data-count="merged">3</b></button>
+    <button type="button" data-f="open" aria-pressed="false">Open <b data-count="open">7</b></button>
+    <button type="button" data-f="closed" aria-pressed="false" hidden>Closed <b data-count="closed">0</b></button>
+  </div>
+  <div class="orgs" role="group" aria-label="Filter by project"><button type="button" data-o="rea" aria-pressed="false"><img src="https://github.com/morluto.png?size=48" width="22" height="22" alt="">rea</button><button type="button" data-o="ponytail" aria-pressed="false"><img src="https://github.com/DietrichGebert.png?size=48" width="22" height="22" alt="">ponytail</button><button type="button" data-o="GeoPandas" aria-pressed="false"><img src="https://github.com/geopandas.png?size=48" width="22" height="22" alt="">GeoPandas</button><button type="button" data-o="Apache" aria-pressed="false"><img src="https://github.com/apache.png?size=48" width="22" height="22" alt="">Apache</button><button type="button" data-o="Python" aria-pressed="false"><img src="https://github.com/python.png?size=48" width="22" height="22" alt="">Python</button><button type="button" data-o="Kubernetes" aria-pressed="false"><img src="https://github.com/kubernetes.png?size=48" width="22" height="22" alt="">Kubernetes</button><button type="button" data-o="OpenSearch" aria-pressed="false"><img src="https://github.com/opensearch-project.png?size=48" width="22" height="22" alt="">OpenSearch</button><button type="button" data-o="LLM" aria-pressed="false"><img src="https://github.com/simonw.png?size=48" width="22" height="22" alt="">LLM</button></div>
+  <!-- To add a PR: copy one <li class="pr"> block to the top; data-state is merged or open, data-org is the project chip it belongs to. -->
+  <ul class="prs">
+    <li class="pr" data-pr="apache/airflow/78101" data-state="merged" data-org="Apache"><a href="https://github.com/apache/airflow/pull/78101"><img src="https://github.com/apache.png?size=80" width="40" height="40" loading="lazy" alt=""><div class="pr-body"><span class="repo">apache/airflow <span class="num">#78101</span></span><p>Declared the shared distributions that devel-common imports as real dependencies.</p><span class="when">Merged 16 Dec 2026</span><span class="diff"></span></div><span class="tag merged">Merged</span></a></li>
+    <li class="pr" data-pr="opensearch-project/opensearch-mcp-server-py/357" data-state="merged" data-org="OpenSearch"><a href="https://github.com/opensearch-project/opensearch-mcp-server-py/pull/357"><img src="https://github.com/opensearch-project.png?size=80" width="40" height="40" loading="lazy" alt=""><div class="pr-body"><span class="repo">opensearch-mcp-server-py <span class="num">#357</span></span><p>Fixed broken issue links in the contributing guide.</p><span class="when">Merged 2 Dec 2026</span><span class="diff"></span></div><span class="tag merged">Merged</span></a></li>
+    <li class="pr" data-pr="morluto/rea/24060" data-state="merged" data-org="rea"><a href="https://github.com/morluto/rea/pull/24060"><img src="https://github.com/morluto.png?size=80" width="40" height="40" loading="lazy" alt=""><div class="pr-body"><span class="repo">rea <span class="num">#24060</span></span><p>Made the JSON parse error name the format option, so valid YAML and GraphQL files no longer look broken.</p><span class="when">Merged 25 Dec 2026</span><span class="diff"></span></div><span class="tag merged">Merged</span></a></li>
+    <li class="pr" data-pr="DietrichGebert/ponytail/1783" data-state="open" data-org="ponytail"><a href="https://github.com/DietrichGebert/ponytail/pull/1783"><img src="https://github.com/DietrichGebert.png?size=80" width="40" height="40" loading="lazy" alt=""><div class="pr-body"><span class="repo">ponytail <span class="num">#1783</span></span><p>Indexed Rust functions declared with <code>const</code>, <code>unsafe</code> and <code>extern</code> qualifiers in the code map.</p><span class="when">Opened 24 Dec 2026</span><span class="diff"></span></div><span class="tag open">Open</span></a></li>
+    <li class="pr" data-pr="geopandas/geopandas/3944" data-state="open" data-org="GeoPandas"><a href="https://github.com/geopandas/geopandas/pull/3944"><img src="https://github.com/geopandas.png?size=80" width="40" height="40" loading="lazy" alt=""><div class="pr-body"><span class="repo">geopandas <span class="num">#3944</span></span><p>Fixed numpydoc parameter formatting in docstrings.</p><span class="when">Opened 23 Dec 2026</span><span class="diff"></span></div><span class="tag open">Open</span></a></li>
+    <li class="pr" data-pr="apache/spark/61739" data-state="open" data-org="Apache"><a href="https://github.com/apache/spark/pull/61739"><img src="https://github.com/apache.png?size=80" width="40" height="40" loading="lazy" alt=""><div class="pr-body"><span class="repo">apache/spark <span class="num">#61739</span></span><p>Added <code>Series.str.fullmatch</code> to the pandas API on Spark.</p><span class="when">Opened 22 Dec 2026</span><span class="diff"></span></div><span class="tag open">Open</span></a></li>
+    <li class="pr" data-pr="python/cpython/164310" data-state="open" data-org="Python"><a href="https://github.com/python/cpython/pull/164310"><img src="https://github.com/python.png?size=80" width="40" height="40" loading="lazy" alt=""><div class="pr-body"><span class="repo">python/cpython <span class="num">#164310</span></span><p>Fixed parameter names in the logging docs to match the source.</p><span class="when">Opened 22 Dec 2026</span><span class="diff"></span></div><span class="tag open">Open</span></a></li>
+    <li class="pr" data-pr="kubernetes/website/62073" data-state="open" data-org="Kubernetes"><a href="https://github.com/kubernetes/website/pull/62073"><img src="https://github.com/kubernetes.png?size=80" width="40" height="40" loading="lazy" alt=""><div class="pr-body"><span class="repo">kubernetes/website <span class="num">#62073</span></span><p>Removed PodSecurityPolicy from the kubectl resource types table.</p><span class="when">Opened 22 Dec 2026</span><span class="diff"></span></div><span class="tag open">Open</span></a></li>
+    <li class="pr" data-pr="opensearch-project/opensearch-mcp-server-py/370" data-state="open" data-org="OpenSearch"><a href="https://github.com/opensearch-project/opensearch-mcp-server-py/pull/370"><img src="https://github.com/opensearch-project.png?size=80" width="40" height="40" loading="lazy" alt=""><div class="pr-body"><span class="repo">opensearch-mcp-server-py <span class="num">#370</span></span><p>Replaced deprecated Pydantic class-based Config with ConfigDict.</p><span class="when">Opened 14 Dec 2026</span><span class="diff"></span></div><span class="tag open">Open</span></a></li>
+    <li class="pr" data-pr="simonw/llm/2006" data-state="open" data-org="LLM"><a href="https://github.com/simonw/llm/pull/2006"><img src="https://github.com/simonw.png?size=80" width="40" height="40" loading="lazy" alt=""><div class="pr-body"><span class="repo">simonw/llm <span class="num">#2006</span></span><p>Saved templates with non-ASCII characters unescaped.</p><span class="when">Opened 8 Dec 2026</span><span class="diff"></span></div><span class="tag open">Open</span></a></li>
+  </ul>
+  <p class="empty" hidden>No pull requests match these filters.</p>
+</section>
+
+<section>
+  <div class="cta-band">
+    <div><span class="kicker">Maintainers</span><h2>Want a hand on your project?</h2><p>I enjoy small, careful fixes: docs that match the code, clearer errors and missing dependencies.</p></div>
+    <div class="cta"><a class="btn go" href="mailto:hello@arfinparween.com?subject=Open%20source%20collaboration">Get in touch</a></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer><div class="col"><span>© 2026 Arfin Parween · also known as Arfin Parween Nezami</span><a href="mailto:hello@arfinparween.com">hello@arfinparween.com</a></div></footer>
+<script>
+(function () {
+  /* Live status and diff size from GitHub; the static badges stay if the API is unreachable or rate-limited. */
+  const prs = [...document.querySelectorAll('.pr')], sbs = document.querySelectorAll('#states button'), obs = document.querySelectorAll('.orgs button');
+  let state = 'all', org = null;
+  const apply = () => {
+    const inOrg = li => !org || li.dataset.org === org;
+    prs.forEach(li => { li.hidden = !inOrg(li) || (state !== 'all' && li.dataset.state !== state); });
+    const n = s => prs.filter(li => inOrg(li) && (s === 'all' || li.dataset.state === s)).length;
+    document.querySelectorAll('[data-count]').forEach(b => { b.textContent = n(b.dataset.count); });
+    document.querySelector('[data-f="closed"]').hidden = !n('closed');
+    document.querySelector('.empty').hidden = prs.some(li => !li.hidden);
+  };
+  sbs.forEach(b => b.addEventListener('click', () => { state = b.dataset.f; sbs.forEach(o => o.setAttribute('aria-pressed', o === b)); apply(); }));
+  obs.forEach(b => b.addEventListener('click', () => {
+    org = org === b.dataset.o ? null : b.dataset.o;
+    obs.forEach(o => o.setAttribute('aria-pressed', o.dataset.o === org)); apply();
+  }));
+  prs.forEach(li => {
+    const [o, r, num] = li.dataset.pr.split('/');
+    fetch(`https://api.github.com/repos/${o}/${r}/pulls/${num}`)
+      .then(x => x.ok ? x.json() : Promise.reject())
+      .then(p => {
+        const s = p.merged_at ? 'merged' : p.state === 'open' ? 'open' : 'closed';
+        li.dataset.state = s;
+        const tag = li.querySelector('.tag'); tag.className = `tag ${s}`; tag.textContent = s[0].toUpperCase() + s.slice(1);
+        const d = new Date(p.merged_at || p.created_at);
+        li.querySelector('.when').textContent = `${p.merged_at ? 'Merged' : s === 'closed' ? 'Closed' : 'Opened'} ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+        const a = p.additions, dl = p.deletions, t = a + dl, ga = t ? Math.round(a / t * 5) : 0, gd = t ? Math.min(5 - ga, Math.round(dl / t * 5)) : 0;
+        li.querySelector('.diff').innerHTML = `<span class="add">+${a}</span><span class="del">−${dl}</span><i aria-hidden="true">${'<s class="a"></s>'.repeat(ga)}${'<s class="d"></s>'.repeat(gd)}${'<s></s>'.repeat(5 - ga - gd)}</i>`;
+        apply();
+      })
+      .catch(() => {});
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
